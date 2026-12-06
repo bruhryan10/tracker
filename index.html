@@ -4681,7 +4681,7 @@ body.guest .top #guestBack .lgS{display:inline}
 <div class="note" id="rpMsg" role="status"></div>
 </div>
 </section>
-<div class="note" id="agUpdated" style="text-align:center;margin:14px 0">Artist data last updated November 19, 2026</div>
+<div class="note" id="agUpdated" style="text-align:center;margin:14px 0">Artist data last updated December 3, 2026</div>
 </div>
 
 <div id="tab-reports" hidden>
@@ -8078,6 +8078,8 @@ const HOMEIDS=["daily","shiny","epic","maker","gempic","quest","pass","event","m
 let homeSelf=false,homeSel=null;
 function homeRender(){homeSelf=true;try{renderOverview()}finally{homeSelf=false}}
 let home={order:HOMEIDS.slice(),hidden:["map","sound"],size:{},cond:{},nm:{},v:3},homeDB=true,homeEditing=false;
+/* the home tiles are not drawn until your saved layout has loaded, so tools you hid never flash on screen first (fallback: draw anyway after 6s) */
+let homeReady=false;setTimeout(()=>{if(!homeReady){homeReady=true;try{renderOverview()}catch(e){}}},6000);
 function homeNorm(d){
   d=d||{};const seen=new Set(),o=[];
   (Array.isArray(d.order)?d.order:[]).forEach(id=>{if(HOMEIDS.includes(id)&&!seen.has(id)){seen.add(id);o.push(id)}});
@@ -8107,6 +8109,7 @@ async function loadHome(){
     if(r.error)homeDB=false;else{homeDB=true;d=r.data&&r.data.data}
   }catch(e){homeDB=false}
   if(wStale(13,g0))return;
+  homeReady=true;
   let local=null;try{local=JSON.parse(LS("tracker.home")||"null")}catch(e){}
   if(!homeDB)d=local;
   else if(!d&&local){d=local;track(sb.from("pass_state").upsert({id:13,data:homeNorm(local)},{onConflict:"user_id,id"}))}
@@ -11562,7 +11565,7 @@ function renderOverview(){
     ["misc","Misc","A counter you name yourself, for counting anything.",null]
   ];
   g.classList.toggle("hedit",homeEditing);
-  const TO=home.order.map(id=>T.find(t=>t[0]===id)).filter(Boolean).filter(t=>homeEditing||!home.hidden.includes(t[0]));
+  const TO=!homeReady?[]:home.order.map(id=>T.find(t=>t[0]===id)).filter(Boolean).filter(t=>homeEditing||!home.hidden.includes(t[0]));
   g.innerHTML=TO.map(([id,name,desc,f])=>{
     const lock=id==="sound"&&!canSound(),v=f?(ovReady?safe(f):(id in OVC?OVC[id]:["\u2026",""])):null;
     if(ovReady&&f)OVC[id]=v;
