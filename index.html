@@ -1639,28 +1639,28 @@ div.tabs.tabs.editing:not(.icons) .navbtns>button{padding-top:22px}
 #tab-event #evRewards .gh{margin-bottom:10px}
 #tab-event #evRewards .gh .sci{width:34px;height:34px;border-radius:10px}
 #tab-event #evRewards .gh .gt b{font-size:16px}
-#tab-event #evWheel .gh{margin-bottom:10px}
-#tab-event #evWheel .gh .sci{width:34px;height:34px;border-radius:10px}
-#tab-event #evWheel .gh .gt b{font-size:16px}
+#tab-event :is(#evWheel,#evGift) .gh{margin-bottom:10px}
+#tab-event :is(#evWheel,#evGift) .gh .sci{width:34px;height:34px;border-radius:10px}
+#tab-event :is(#evWheel,#evGift) .gh .gt b{font-size:16px}
 /* + / - rows (Pass tracker, event rewards, Candy Wheel, event shop): one row per item with a joined [ - count + ] stepper */
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd){grid-template-columns:1fr;gap:8px}
-@media (min-width:760px){:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd){grid-template-columns:repeat(2,minmax(0,1fr))}}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .pcat{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h c" "p c";align-items:center;column-gap:10px;padding:10px 12px;border-radius:14px}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .pch{grid-area:h;min-width:0;align-items:center;gap:10px}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .pcat .sci{width:34px;height:34px;border-radius:10px;flex:none}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .pcat .sci svg{width:19px;height:19px}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .pcn{flex-direction:column;align-items:flex-start;gap:1px}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .pcn b{font-size:14px}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .pco{font-size:12px}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .pcp{display:inline}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .ps{grid-area:p;margin:3px 0 0 44px;font-size:12px}
-:is(#evGrid,#evWGrid) .ps{display:none}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .gcost{grid-area:c;flex-wrap:nowrap;gap:0;margin:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--bg)}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .gcost button{order:1;flex:none;width:42px;height:42px;margin:0;border:0;border-radius:0;font-size:22px;background:transparent;color:var(--tx)}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .gcost input{order:2;flex:none;width:52px;height:42px;padding:0 2px;border:0;border-radius:0;background:transparent;text-align:center;font-size:18px;font-weight:700;-moz-appearance:textfield}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .gcost input::-webkit-outer-spin-button,:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .gcost input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .gcost button.gplus{order:3;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ac)}
-:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evShopGrid,#passAdd) .gcost button:disabled{opacity:.35}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd){grid-template-columns:1fr;gap:8px}
+@media (min-width:760px){:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd){grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .pcat{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h c" "p c";align-items:center;column-gap:10px;padding:10px 12px;border-radius:14px}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .pch{grid-area:h;min-width:0;align-items:center;gap:10px}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .pcat .sci{width:34px;height:34px;border-radius:10px;flex:none}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .pcat .sci svg{width:19px;height:19px}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .pcn{flex-direction:column;align-items:flex-start;gap:1px}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .pcn b{font-size:14px}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .pco{font-size:12px}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .pcp{display:inline}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .ps{grid-area:p;margin:3px 0 0 44px;font-size:12px}
+:is(#evGrid,#evWGrid,#evGGrid) .ps{display:none}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .gcost{grid-area:c;flex-wrap:nowrap;gap:0;margin:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--bg)}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .gcost button{order:1;flex:none;width:42px;height:42px;margin:0;border:0;border-radius:0;font-size:22px;background:transparent;color:var(--tx)}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .gcost input{order:2;flex:none;width:52px;height:42px;padding:0 2px;border:0;border-radius:0;background:transparent;text-align:center;font-size:18px;font-weight:700;-moz-appearance:textfield}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .gcost input::-webkit-outer-spin-button,:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .gcost input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .gcost button.gplus{order:3;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ac)}
+:is(#tab-event,#tab-pass) :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid,#passAdd) .gcost button:disabled{opacity:.35}
 #tab-event .pTot{margin-top:10px}
 #tab-pass .gh .pTot{margin:0;white-space:nowrap}
 #tab-event .evTotTop{margin:0 2px 0 auto;flex:none;white-space:nowrap;font-size:15px}
@@ -3676,25 +3676,25 @@ body.guest .top #guestBack .lgS{display:inline}
 </style>
 <style id="eventCompact">
 /* Event tracker: one slim row per reward, several columns on wide screens, small joined [ count - + ] stepper */
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid){grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid){grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
 #tab-event #evGrid .pcat:last-child:nth-child(odd){grid-column:auto}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pcat{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h c";align-items:center;column-gap:8px;padding:7px 10px;border-radius:12px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pch{grid-area:h;min-width:0;align-items:center;gap:8px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pcat .sci{width:28px;height:28px;border-radius:8px;flex:none}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pcat .sci svg{width:16px;height:16px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pcn{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pcn b{font-size:13px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pco{font-size:11px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pcp{display:inline}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .ps{display:none}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .gcost{grid-area:c;flex-wrap:nowrap;gap:0;margin:0;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--bg)}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .gcost button{order:1;flex:none;width:34px;height:34px;margin:0;border:0;border-radius:0;font-size:18px;background:transparent;color:var(--tx)}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .gcost input{order:2;flex:none;width:44px;height:34px;padding:0 2px;border:0;border-radius:0;background:transparent;text-align:center;font-size:15px;font-weight:700;-moz-appearance:textfield}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .gcost input::-webkit-outer-spin-button,#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .gcost input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .gcost button.gplus{order:3;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ac)}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .gcost button:disabled{opacity:.35}
-#tab-event #evRewards .gh,#tab-event #evWheel .gh{margin-bottom:10px}
-#tab-event #evRewards .gh .sci,#tab-event #evWheel .gh .sci{width:34px;height:34px;border-radius:10px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pcat{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h c";align-items:center;column-gap:8px;padding:7px 10px;border-radius:12px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pch{grid-area:h;min-width:0;align-items:center;gap:8px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pcat .sci{width:28px;height:28px;border-radius:8px;flex:none}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pcat .sci svg{width:16px;height:16px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pcn{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pcn b{font-size:13px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pco{font-size:11px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pcp{display:inline}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .ps{display:none}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .gcost{grid-area:c;flex-wrap:nowrap;gap:0;margin:0;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--bg)}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .gcost button{order:1;flex:none;width:34px;height:34px;margin:0;border:0;border-radius:0;font-size:18px;background:transparent;color:var(--tx)}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .gcost input{order:2;flex:none;width:44px;height:34px;padding:0 2px;border:0;border-radius:0;background:transparent;text-align:center;font-size:15px;font-weight:700;-moz-appearance:textfield}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .gcost input::-webkit-outer-spin-button,#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .gcost input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .gcost button.gplus{order:3;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ac)}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .gcost button:disabled{opacity:.35}
+#tab-event #evRewards .gh,#tab-event :is(#evWheel,#evGift) .gh{margin-bottom:10px}
+#tab-event #evRewards .gh .sci,#tab-event :is(#evWheel,#evGift) .gh .sci{width:34px;height:34px;border-radius:10px}
 #tab-event #evRewards .gh .gt b{font-size:16px}
 /* desktop: action buttons in one slim row instead of huge stacked buttons */
 @media (min-width:821px){
@@ -3704,20 +3704,20 @@ body.guest .top #guestBack .lgS{display:inline}
 #tab-event .pact .gb{min-height:40px;padding:6px 10px;font-size:13px;gap:6px;border-radius:10px}
 #tab-event .pact .gb svg{width:15px;height:15px}
 #tab-event .pact #evLeafAdd{font-size:14px}
-#tab-event #evWheel .pact{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tab-event :is(#evWheel,#evGift) .pact{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* a step up in size on tablets and desktops (phones keep the smaller size) */
 @media (min-width:521px){
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid){grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pcat{padding:10px 12px;column-gap:10px;border-radius:14px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pch{gap:10px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pcat .sci{width:34px;height:34px;border-radius:10px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pcat .sci svg{width:19px;height:19px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pcn b{font-size:14.5px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .pco{font-size:12px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .gcost{border-radius:12px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .gcost button{width:40px;height:40px;font-size:21px}
-#tab-event :is(#evGrid,#evWGrid,#evShopGrid) .gcost input{width:52px;height:40px;font-size:17px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid){grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pcat{padding:10px 12px;column-gap:10px;border-radius:14px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pch{gap:10px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pcat .sci{width:34px;height:34px;border-radius:10px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pcat .sci svg{width:19px;height:19px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pcn b{font-size:14.5px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .pco{font-size:12px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .gcost{border-radius:12px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .gcost button{width:40px;height:40px;font-size:21px}
+#tab-event :is(#evGrid,#evWGrid,#evGGrid,#evShopGrid) .gcost input{width:52px;height:40px;font-size:17px}
 }
 </style>
 <style id="passCompact">
@@ -4414,8 +4414,16 @@ body.guest .top #guestBack .lgS{display:inline}
 <button type="button" class="gb" id="evLive"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1"/></svg><span id="evLiveT">Live counter (PiP)</span></button>
 </div>
 </section>
+<section class="card gsec" id="evGift" hidden>
+<div class="gh"><span class="sci" style="--c:#ef4444"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div class="gt"><b>Gift Rewards</b><span>Log what you get from the gifts you receive.</span></div><div class="pTot evTotTop" id="evGTot"></div><div class="gx"><button type="button" class="gb sm sq evEndTg" hidden aria-expanded="false" aria-label="Expand gift tracker"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+<div class="pAdd" id="evGGrid"></div>
+<div class="gact pact">
+<button type="button" class="gb" id="evGUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo Last Gift</button>
+<button type="button" class="gb" id="evGReset"><svg viewBox="0 0 24 24"><path d="M3 4h18v4H3z"/><path d="M5 8v12h14V8M10 12h4"/></svg>Reset gifts</button>
+</div>
+</section>
 <section class="card gsec" id="evWheel" hidden>
-<div class="gh"><span class="sci" style="--c:#f97316"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span><div class="gt"><b>Candy Wheel</b><span>Log each spin (10 candy per spin).</span></div><div class="pTot evTotTop" id="evWTot"></div><div class="gx"><button type="button" class="gb sm sq evEndTg" hidden aria-expanded="false" aria-label="Expand wheel tracker"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+<div class="gh"><span class="sci" style="--c:#f97316"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span><div class="gt"><b id="evWName">Candy Wheel</b><span id="evWSub">Log each spin (10 candy per spin).</span></div><div class="pTot evTotTop" id="evWTot"></div><div class="gx"><button type="button" class="gb sm sq evEndTg" hidden aria-expanded="false" aria-label="Expand wheel tracker"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
 <div class="pAdd" id="evWGrid"></div>
 <div class="gact pact">
 <button type="button" class="gb" id="evWUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo Last Spin</button>
@@ -8615,7 +8623,22 @@ $("passHist").addEventListener("click",ev=>{
 
 /* ---------- event tracker ---------- */
 /* One entry per event. big = the three large reward buttons, small = the smaller ones below; col = collectable epics [title, artist, genre]. */
-const EVTS=[{id:"halloween",name:"Halloween",ended:true,vars:[["n","Normal"],["s","Shiny"],["nl","Numberless"],["nu","Numbered"]],res:["candies","candy"],order:["c100","c200","g2","c2k","c20k","c100k","g100"],
+const EVTS=[{id:"christmas",name:"Christmas",res:["ornaments","ornament"],wheel:"christmaswheel",wheelName:"Christmas Wheel",wheelSub:"Log each spin (10 ornaments per spin). Spins add to the shop tracker automatically.",gifts:"christmasgifts",wheelShop:"Christmas Wheel",order:["c100","c200","g2","c2k","c20k","g20","g100","c100k"],
+ note:"Open any map drop (the 70c genre works too) for a 3% chance at an Ornament. An Ornament gives coins or gems, goes into your inventory and can be redeemed for 4 types of rewards in the Christmas shop.\n\nOther details:\n\u2022 30 day event: Dec 8, 2026 12 noon EST to Jan 7, 12 noon EST.\n\u2022 Cosmetic items rotate every 5 days.\n\u2022 Each day a new Christmas epic is chosen as the Epic of the Day. 10 numbered versions of it drop at a random time and in a random order that day when spinning the wheel.\n\u2022 The Shiny Artist Drop shop reward is standard shinies only (no epics, lyrics or editions).\n\u2022 Cooldown does not apply to this event.\n\u2022 Event days run noon ET to noon ET (timers are on the event page).\n\u2022 Numbered & numberless Christmas epics come from the wheel.\n\nGifts: you receive 2 gifts a day that you can send to anyone. Unused gifts carry over (use 1 and you get 1 the next day). Extra gifts can be bought in the Holiday Sales store (top right of the map screen, or tap your gift amount).\n\nGift rewards: 55% Shiny Drop \u00b7 25% Shiny Artist Drop \u00b7 5% 20 gems \u00b7 5% 20,000 coins \u00b7 5% Regular Epic Drop \u00b7 1% Regular Epic Artist Drop \u00b7 1% Map Boost \u00b7 1% Cooldown Boost \u00b7 1% 70c Boost \u00b7 0.8% Gem Boost \u00b7 0.2% Numbered Epic Drop.\n\nChristmas Wheel: 40% 1,000 \u00b7 25% 3,000 \u00b7 13% 5,000 \u00b7 7% 10,000 \u00b7 3% 20,000 \u00b7 3% 20 gems \u00b7 1% 50,000 \u00b7 0.5% 100 gems \u00b7 2.5% Map Boost \u00b7 2% Cooldown Boost \u00b7 1% Gem Boost \u00b7 2% Random Christmas Epic.\n\nEvent deals: 45K $19.99 \u00b7 175K $49.99 \u00b7 3x Ornament Boost $3.99 for 1 hour (9% ornament rate for all map drops & 70c genre). Gift packs: 30K $19.99 \u00b7 3 gifts $1.99 \u00b7 10 gifts $5.99.",
+ info:{chips:["3% Ornament per drop","30 days \u00b7 Dec 8\u2013Jan 7","No cooldown"],rows:[["Ornament gives","Coins or gems"],["Where","Any map drop, incl. the 70c genre drop"],["Gifts","2 free gifts a day to send to anyone. Unused gifts carry over. Extra gifts in the Holiday Sales store"],["Gift rewards","55% shiny \u00b7 25% shiny artist drop \u00b7 5% epic drop \u00b7 0.2% numbered epic, plus coins, gems and boosts"],["Wheel","Christmas Wheel (10 ornaments). 40% 1,000 coins up to 1% for 50,000, plus boosts and a 2% Random Christmas Epic"],["Epic of the Day","New one daily. 10 numbered versions drop at random times and order from the wheel"],["Cosmetics","6 themes & frames, rotate every 5 days"],["Shiny drop","Standard shinies only (no epics, lyrics or editions)"],["3x Ornament Boost","$3.99 for 1 hour: 9% ornament rate on all map drops & 70c genre"],["Day","Noon ET to noon ET"]]},
+ shop:[["Christmas Wheel",10],["Christmas Theme",15],["Christmas Frame",5],["Shiny Artist Drop",15]],
+ big:[["c20k","20,000 Coins","3%",{coins:20000}],["g100","100 Gems","0.03%",{gems:100}],["c100k","100,000 Coins","0.02%",{coins:100000}]],
+ small:[["c100","100 Coins","50%",{coins:100}],["c200","200 Coins","29%",{coins:200}],["g2","2 Gems","9%",{gems:2}],["c2k","2,000 Coins","7%",{coins:2000}],["g20","20 Gems","1.95%",{gems:20}]],
+ col:[["Run Rudolph Run","Chuck Berry","Rock"],["Jingle Bell Rock","aespa","K-Pop"],["Snowman","Sia","Pop"],["I Won't Be Home For Christmas","blink-182","Rock"],["Funky Glitter Christmas","NMIXX","K-Pop"],["Underneath the Tree","Kelly Clarkson","Pop"],["Christmas Time Is Here (Vocal)","Vince Guaraldi Trio","Classical & Jazz"],["Have Yourself a Merry Little Christmas","Frank Sinatra","Classical & Jazz"],["All I Want for Christmas Is You","Mariah Carey","Pop"],["Carol of the Bells","Lindsey Stirling","Classical & Jazz"],["White Christmas (with V of BTS)","V","K-Pop"],["Beautiful Christmas","Red Velvet","K-Pop"],["Santa Claus Is Coming to Town","The Jackson 5","R&B"],["The First Snow","EXO","K-Pop"],["Last Christmas","Wham!","Pop"],["Christmas Saves The Year","Twenty One Pilots","Rock"],["take me home (4 christmas)","Olivia Rodrigo","Pop"],["It's Beginning to Look a Lot Like Christmas","Michael Bubl\u00e9","Classical & Jazz"],["Santa Tell Me","Ariana Grande","Pop"],["Rudolph the Red-Nosed Reindeer","Gene Autry","Country"],["Mistletoe","Justin Bieber","Pop"],["Wonderful Christmastime","Paul McCartney","Rock"],["Rockin' Around the Christmas Tree","Brenda Lee","Country"],["Merry Christmas, Please Don't Call","Bleachers","Indie"],["santa doesn't know you like i do","Sabrina Carpenter","Pop"],["Christmas Tree Farm","Taylor Swift","Pop"],["O Holy Night","C\u00e9line Dion","Pop"],["Feliz Navidad","Jos\u00e9 Feliciano","Latin"],["Winter Wonderland","beabadoobee","Indie"],["Happy Xmas (War Is Over)","John Lennon","Rock"]]},
+{id:"christmaswheel",name:"Christmas Wheel",hidden:true,res:["spins","spin"],note:"Spin the Christmas Wheel (10 ornaments in the Christmas shop) and log each result here. Each spin is added to the Christmas Wheel count in the shop tracker automatically.",
+ big:[["c1k","1,000 Coins","40%",{coins:1000}],["c3k","3,000 Coins","25%",{coins:3000}],["c5k","5,000 Coins","13%",{coins:5000}]],
+ small:[["c10k","10,000 Coins","7%",{coins:10000}],["c20k","20,000 Coins","3%",{coins:20000}],["g20","20 Gems","3%",{gems:20}],["c50k","50,000 Coins","1%",{coins:50000}],["g100","100 Gems","0.5%",{gems:100}],["mapb","Map Boost","2.5%",{}],["cdb","Cooldown Boost","2%",{}],["gemb","Gem Boost","1%",{}],["cepic","Random Christmas Epic","2%",{}]],
+ col:[]},
+{id:"christmasgifts",name:"Christmas Gifts",hidden:true,res:["gifts","gift"],note:"Log what you get from the gifts you receive during the Christmas Bash.",
+ big:[["sh","Shiny Drop","55%",{}],["sad","Shiny Artist Drop","25%",{}],["c20k","20,000 Coins","5%",{coins:20000}]],
+ small:[["g20","20 Gems","5%",{gems:20}],["repic","Regular Epic Drop","5%",{}],["raepic","Regular Epic Artist Drop","1%",{}],["mapb","Map Boost","1%",{}],["cdb","Cooldown Boost","1%",{}],["b70","70c Boost","1%",{}],["gemb","Gem Boost","0.8%",{}],["nepic","Numbered Epic Drop","0.2%",{}]],
+ col:[]},
+{id:"halloween",name:"Halloween",ended:true,wheel:"halloweenwheel",wheelName:"Candy Wheel",wheelSub:"Log each spin (10 candy per spin).",vars:[["n","Normal"],["s","Shiny"],["nl","Numberless"],["nu","Numbered"]],res:["candies","candy"],order:["c100","c200","g2","c2k","c20k","c100k","g100"],
  note:"Open any map drop (the 70c genre drop works too) for a 3% chance at a Candy. Collecting a Candy gives you coins or gems. Candy goes into your inventory and can be redeemed for 4 types of rewards in the Halloween shop.\n\nNew this event: the Halloween Drop appears in your map circle and refreshes every 2 hours. All 20 Halloween epics are also obtainable in other versions with a 2026 Halloween Edition tag.\n\nOther details:\n\u2022 20 day event: Oct 30, 2026 to Nov 19, 2026.\n\u2022 Cosmetic items rotate every 5 days.\n\u2022 Each day a new Halloween epic is chosen as the Epic of the Day. 10 numbered versions of it drop at a random time and in a random order that day when opening a Halloween Drop.\n\u2022 The Shiny Artist Drop shop reward is normal shinies only (no epics, lyrics or editions).\n\u2022 Cooldown does not apply to the event.\n\u2022 Event days run noon ET to noon ET.\n\u2022 More detail is in the Event Rules section below the in-game Halloween shop.\n\nHalloween Wheel: 40% 1,000 \u00b7 25% 3,000 \u00b7 14% 5,000 \u00b7 8% 10,000 \u00b7 5.5% 20,000 \u00b7 1% 50,000 \u00b7 0.5% 100 \u00b7 2.5% Map Boost \u00b7 1.5% Cooldown Boost \u00b7 1% Gem Boost \u00b7 1% Random Numbered Epic.\n\nPumpkin Map Drop: 70% Normal Song \u00b7 15% Shiny Song \u00b7 5% Moment \u00b7 5% Numberless Epic \u00b7 2.5% Halloween Theme \u00b7 2.5% Halloween Frame.",
  info:{"chips": ["3% Candy per drop", "20 days \u00b7 Oct 30\u2013Nov 19", "No cooldown"], "rows": [["Candy gives", "Coins or gems"], ["Where", "Any map drop, incl. the 70c genre drop"], ["Halloween Drop", "New. Shows in your map circle, refreshes every 2 hours. Numbered & numberless Halloween epics"], ["Epic of the Day", "New one daily. 10 numbered versions drop at random times and order from the Halloween Drop"], ["Wheel", "Candy Wheel (10 candy). 40% 1,000 coins up to 1% for 50,000, plus boosts and a 1% Random Numbered Epic"], ["Pumpkin map drop", "70% song \u00b7 15% shiny \u00b7 5% moment \u00b7 5% numberless epic \u00b7 5% theme/frame"], ["Cosmetics", "4 frames & 4 themes, rotate every 5 days"], ["Shiny drop", "Normal shinies only (no epics, lyrics or editions)"], ["Day", "Noon ET to noon ET"]]},
  shop:[["Candy Wheel", 10], ["Halloween Theme", 15], ["Halloween Frame", 5], ["Shiny Artist Drop", 15]],
@@ -8633,7 +8656,7 @@ const EVTS=[{id:"halloween",name:"Halloween",ended:true,vars:[["n","Normal"],["s
  big:[["c20k","20,000 Coins","3%",{coins:20000}],["g100","100 Gems","0.02%",{gems:100}],["c100k","100,000 Coins","0.01%",{coins:100000}]],
  small:[["c100","100 Coins","50%",{coins:100}],["c200","200 Coins","30%",{coins:200}],["c2k","2,000 Coins","16.7%",{coins:2000}]],
  col:[["The Way Life Goes (feat. Oh Wonder)","Lil Uzi Vert","Hip Hop"],["Juna","Clairo","Indie"],["The Great Pumpkin Waltz","Vince Guaraldi","Classical & Jazz"],["Holocene","Bon Iver","Indie"],["Wake Me Up When September Ends","Green Day","Rock"],["Fade Into You","Mazzy Star","Rock"],["we fell in love in october","girl in red","Indie"],["Sweater Weather","The Neighbourhood","Rock"],["Pushing It Down and Praying","Lizzy McAlpine","Indie"],["When the Sun hits","Slowdive","Rock"],["this is what autumn feels like","JVKE","Pop"],["Hug All Ur Friends","Cavetown","Indie"],["evermore (feat. Bon Iver)","Taylor Swift","Pop"],["Mean It","LAUV","Pop"],["Treehouse","Alex G","Indie"],["Sally, When The Wine Runs Out","ROLE MODEL","Indie"],["Cough Syrup","Young the Giant","Rock"],["talking \u2018bout u","wave to earth","Rock"],["Ho Hey","The Lumineers","Rock"],["Stick Season","Noah Kahan","Pop"]]},
-{id:"worldtour",name:"World Tour",big:[],small:[],
+{id:"worldtour",name:"World Tour",old:true,passed:true,big:[],small:[],
 /* [song, artist, genre, country] */
 col:[["Uma casa portuguesa","Am\u00e1lia Rodrigues","Classical & Jazz","Portugal"],["Con Te Partir\u00f2","Andrea Bocelli","Classical & Jazz","Italy"],["Time","Hans Zimmer","Classical & Jazz","Germany"],["\u30c8\u30fc\u30ad\u30e7\u30fc\u30ec\u30ae\u30fc","Masayoshi Takanaka","Classical & Jazz","Japan"],["Theme From New York, New York","Frank Sinatra","Classical & Jazz","America"],["Tennessee Whiskey","Chris Stapleton","Country","America"],["Jolene","Dolly Parton","Country","America"],["Man! I Feel Like A Woman!","Shania Twain","Country","Canada"],["The Business","Ti\u00ebsto","Electronic","Netherlands"],["Faded","Alan Walker","Electronic","Norway"],["Better Off Alone","Alice Deejay","Electronic","Netherlands"],["Wake Me Up","Avicii","Electronic","Sweden"],["One Kiss (with Dua Lipa)","Calvin Harris;Dua Lipa","Electronic","United Kingdom"],["Witch Doctor","Cartoons","Electronic","Denmark"],["Murder She Wrote","Chaka Demus & Pliers","Electronic","Jamaica"],["Pump It Up - Radio Edit","Danzel","Electronic","Belgium"],["Freed From Desire","Gala","Electronic","Italy"],["L'Amour Toujours","GIGI D'AGOSTINO","Electronic","Italy"],["Spaceman","Hardwell","Electronic","Netherlands"],["Laxed \u2013 Siren Beat","Jawsh 685","Electronic","New Zealand"],["D.A.N.C.E.","Justice","Electronic","France"],["Nightcall","Kavinsky","Electronic","France"],["The Ketchup Song (Aserej\u00e9) - Spanish Version","Las Ketchup","Electronic","Spain"],["Are You With Me","Lost Frequencies","Electronic","Belgium"],["Animals","Martin Garrix","Electronic","Netherlands"],["Solo Dance","Martin Jensen","Electronic","Denmark"],["Lady - Hear Me Tonight","Modjo","Electronic","France"],["Waves","Mr. Probz","Electronic","Netherlands"],["Innerbloom","R\u00dcF\u00dcS DU SOL","Electronic","Australia"],["Swing","Savage;Soulja Boy","Electronic","New Zealand"],["It Wasn't Me","Shaggy;Rik Rok","Electronic","Jamaica"],["Bam Bam","Sister Nancy","Electronic","Jamaica"],["Music Sounds Better With You","Stardust;Benjamin Diamond;Alan Braxe;Thomas Bangalter","Electronic","France"],["Don't You Worry Child","Swedish House Mafia;John Martin","Electronic","Sweden"],["Pump Up The Jam","Technotronic","Electronic","Belgium"],["Boom, Boom, Boom, Boom!!","Vengaboys","Electronic","Netherlands"],["Saturday Night","Whigfield","Electronic","Denmark"],["Sweden","C418","Electronic","Germany"],["Around the World","Daft Punk","Electronic","France"],["From Paris to Berlin","Infernal","Electronic","Denmark"],["Don't Say You Love Me","M2M","Electronic","Norway"],["Lose Yourself","Eminem","Hip Hop","America"],["luther (with sza)","Kendrick Lamar;SZA","Hip Hop","America"],["Last Last","Burna Boy","Hip Hop","Nigeria"],["God's Plan","Drake","Hip Hop","Canada"],["Europapa","Joost","Hip Hop","Netherlands"],["CRAZY LOVE","Marracash","Hip Hop","Italy"],["Kenny G","Matu\u00ea","Hip Hop","Brazil"],["Interestelar","Plutonio","Hip Hop","Portugal"],["LA GRACIOSA","Quevedo;Elvis Crespo","Hip Hop","Spain"],["Vida Loka, Pt. 1","Racionais MC's","Hip Hop","Brazil"],["Do You No Wrong","Richie Campbell","Hip Hop","Portugal"],["Ricchi x Sempre","Sfera Ebbasta","Hip Hop","Italy"],["Al Natural (feat. Yandel)","Tego Calder\u00f3n;Yandel","Hip Hop","Puerto Rico"],["WITHOUT YOU","The Kid LAROI","Hip Hop","Australia"],["Devia Ir","Wet Bed Gang","Hip Hop","Portugal"],["Essence (feat. Tems)","Wizkid;Tems","Hip Hop","Nigeria"],["\u0e18\u0e32\u0e15\u0e38\u0e17\u0e2d\u0e07\u0e0b\u0e32\u0e27\u0e14\u0e4c","YOUNGOHM;SONOFO","Hip Hop","Thailand"],["Glitter","BENEE","Indie","New Zealand"],["Only Time","Enya","Indie","Ireland"],["Black Sheep","Gin Wigmore","Indie","New Zealand"],["we fell in love in october","girl in red","Indie","Norway"],["Heat Waves","Glass Animals","Indie","United Kingdom"],["Mad About You","Hooverphonic","Indie","Belgium"],["Too Sweet","Hozier","Indie","Ireland"],["Not an Addict","K's Choice","Indie","Belgium"],["Royals","Lorde","Indie","New Zealand"],["Midnight City","M83","Indie","France"],["Beggin'","Madcon","Indie","Norway"],["1901.0","Phoenix","Indie","France"],["Pastello Bianco","Pinguini Tattici Nucleari","Indie","Italy"],["Don\u2019t Forget Your Roots","SIX60","Indie","New Zealand"],["Hearts Like Ours","The Naked And Famous","Indie","New Zealand"],["Riptide","Vance Joy","Indie","Australia"],["Lover Boy","Phum Viphurit","Indie","Thailand"],["WONDERLAND","ATEEZ","K-Pop","South Korea"],["How You Like That","BLACKPINK","K-Pop","South Korea"],["FAKE LOVE","BTS","K-Pop","South Korea"],["Love Shot","EXO","K-Pop","South Korea"],["Gee","Girls' Generation","K-Pop","South Korea"],["First Love","Hikaru Utada","K-Pop","Japan"],["Palette (feat. G-DRAGON)","IU;G-DRAGON","K-Pop","South Korea"],["LOVE DIVE","IVE","K-Pop","South Korea"],["MONEY","LISA","K-Pop","Thailand"],["Rockstar","LISA","K-Pop","Thailand"],["ReawakeR (feat. Felix of Stray Kids)","LiSA;Stray Kids","K-Pop","Japan"],["Butterfly","LOONA","K-Pop","South Korea"],["Subtitle","OFFICIAL HIGE DANDISM","K-Pop","Japan"],["Gangnam Style (\uac15\ub0a8\uc2a4\ud0c0\uc77c)","PSY","K-Pop","South Korea"],["Double Team","Anitta;Brray;Bad Gyal","Latin","Brazil"],["Amanece","Anuel AA;Haze","Latin","Puerto Rico"],["Pa' Que La Pases Bien","Arc\u00e1ngel","Latin","Puerto Rico"],["Te Dar\u00e9","Bad Gyal","Latin","Spain"],["No tiene sentido","Be\u00e9le","Latin","Colombia"],["Automotivo Bibi Fogosa","Bibi Babydoll;Dj Brunin XM;KZA Produ\u00e7\u00f5es","Latin","Brazil"],["M\u00edrame","Blessd;Ovy On The Drums","Latin","Colombia"],["Alma Enamorada","Chalino Sanchez","Latin","Mexico"],["NUBES","De La Rose;Omar Courtz","Latin","Puerto Rico"],["Pobre Diabla","Don Omar","Latin","Puerto Rico"],["Castigo","Feid","Latin","Colombia"],["SABOR FRESA","Fuerza Regida","Latin","Mexico"],["EL AMOR DE SU VIDA","Grupo Frontera;Grupo Firme","Latin","Mexico"],["Ginza","J Balvin","Latin","Colombia"],["Atrapado en un Sue\u00f1o","Junior H","Latin","Mexico"],["Si Antes Te Hubiera Conocido","KAROL G","Latin","Colombia"],["Corazon De Seda (feat. Ozuna)","Klasico;Ozuna","Latin","Puerto Rico"],["Nunca Es Suficiente","Los \u00c1ngeles Azules;Natalia Lafourcade","Latin","Mexico"],["El \u00c1guila Blanca","Los Tucanes De Tijuana","Latin","Mexico"],["Bandida","Luis R Conriquez;Peso Pluma","Latin","Mexico"],["La Bachata","Manuel Turizo","Latin","Colombia"],["Bum Bum Tam Tam","MC Fioti;Future;J Balvin;Stefflon Don;Juan Mag\u00e1n","Latin","Brazil"],["O Grave Bater","MC Kevinho","Latin","Brazil"],["Ai Se Eu Te Pego - Ao Vivo","Michel Tel\u00f3","Latin","Brazil"],["Madonna","Natanael Cano;Oscar Maydon","Latin","Mexico"],["Gato de Noche","\u00d1engo Flow;Bad Bunny","Latin","Puerto Rico"],["Loco","Neton Vega","Latin","Mexico"],["Tragos Amargos","Ramon Ayala Y Sus Bravos Del Norte","Latin","Mexico"],["La Old Skul","Rauw Alejandro","Latin","Puerto Rico"],["La Perla","ROSAL\u00cdA;Yahritza Y Su Esencia","Latin","Spain"],["Jordan","Ryan Castro","Latin","Colombia"],["Tacones Rojos","Sebastian Yatra","Latin","Colombia"],["FANTASMA | AVC","Tainy;JHAYCO","Latin","Puerto Rico"],["Boa Sorte / Good Luck (feat. Ben Harper)","Vanessa Da Mata;Ben Harper","Latin","Brazil"],["Yo Voy (feat. Daddy Yankee)","Zion & Lennox","Latin","Puerto Rico"],["Gimme Chocolate!!","BABYMETAL","Metal","Japan"],["Mary On A Cross","Ghost","Metal","Sweden"],["Du hast","Rammstein","Metal","Germany"],["Still Counting","Volbeat","Metal","Denmark"],["Youngblood","5 Seconds of Summer","Pop","Australia"],["Take on Me","a-ha","Pop","Norway"],["Dancing Queen","ABBA","Pop","Sweden"],["The Sign","Ace of Base","Pop","Sweden"],["SUPERESTRELLA","Aitana","Pop","Spain"],["Felicit\u00e0","Al Bano And Romina Power","Pop","Italy"],["Fairytale","Alexander Rybak","Pop","Norway"],["Fascination","Alphabeat","Pop","Denmark"],["Forever Young","Alphaville","Pop","Germany"],["Bruxelles je t\u2019aime","Ang\u00e8le","Pop","Belgium"],["Barbie Girl","Aqua","Pop","Denmark"],["Runaway","AURORA","Pop","Norway"],["\u30a4\u30c1\u30d6\u30c8\u30bc\u30f3\u30d6","B'z","Pop","Japan"],["Hooked On A Feeling","Blue Swede;Bj\u00f6rn Skifs","Pop","Sweden"],["Could You Be Loved","Bob Marley & The Wailers","Pop","Jamaica"],["Kung Fu Fighting","Carl Douglas","Pop","Jamaica"],["Call Me Maybe","Carly Rae Jepsen","Pop","Canada"],["My Heart Will Go On","C\u00e9line Dion","Pop","Canada"],["As Vezes","D.A.M.A","Pop","Portugal"],["Fall","Davido","Pop","Nigeria"],["Woke Up Late","Drax Project","Pop","New Zealand"],["Arcade","Duncan Laurence","Pop","Netherlands"],["Shape of You","Ed Sheeran","Pop","United Kingdom"],["Bailando - Spanish Version","Enrique Iglesias;Descemer Bueno;Gente De Zona","Pop","Spain"],["Peru","Fireboy DML","Pop","Nigeria"],["Maniac 2000 - 25th Anniversary Edition","Mark McCabe;MIMI","Pop","Ireland"],["Shinunoga E-Wa","Fujii Kaze","Pop","Japan"],["Radar Love","Golden Earring","Pop","Netherlands"],["What Is Love - 7\" Mix","Haddaway","Pop","Germany"],["Ride","HYBS","Pop","Thailand"],["Derni\u00e8re danse","Indila","Pop","France"],["World A Music","iNi Kamoze","Pop","Jamaica"],["Bad Boys","Inner Circle","Pop","Jamaica"],["Makeba","Jain","Pop","France"],["Dum Dum","Jeff Satur","Pop","Thailand"],["Move Your Feet","Junior Senior","Pop","Denmark"],["Sorry","Justin Bieber","Pop","Canada"],["KICK BACK","Kenshi Yonezu","Pop","Japan"],["In the Air","L.A.B.","Pop","New Zealand"],["Die With A Smile","Lady Gaga;Bruno Mars","Pop","America"],["La solitudine","Laura Pausini","Pop","Italy"],["EL TONTO","Lola Indigo;Quevedo","Pop","Spain"],["Macarena - Bayside Boys Remix","Los Del Rio","Pop","Spain"],["Mambo No. 5 (a Little Bit of...)","Lou Bega","Pop","Germany"],["7 Years","Lukas Graham","Pop","Denmark"],["Billie Jean","Michael Jackson","Pop","America"],["Ayo Technology","Milow","Pop","Belgium"],["Final Song","M\u00d8","Pop","Denmark"],["99 Luftballons","Nena","Pop","Germany"],["Slow Hands","Niall Horan","Pop","Ireland"],["Am I Wrong","Nico & Vinz","Pop","Norway"],["stupid song","Olivia Rodrigo","Pop","America"],["How Bizarre","OMC","Pop","New Zealand"],["Cheerleader","OMI","Pop","Jamaica"],["\u00c7a Plane Pour Moi","Plastic Bertrand","Pop","Belgium"],["FIRE BOY","PP KRIT","Pop","Thailand"],["Bacalhau \u00c0 Portuguesa","Quim Barreiros","Pop","Portugal"],["Pedro","Raffaella Carr\u00e0","Pop","Italy"],["Calm Down","Rema","Pop","Nigeria"],["Espresso","Sabrina Carpenter","Pop","America"],["Temperature","Sean Paul","Pop","Jamaica"],["Chantaje (feat. Maluma)","Shakira;Maluma","Pop","Colombia"],["Stitches","Shawn Mendes","Pop","Canada"],["Venus","Shocking Blue","Pop","Netherlands"],["Chandelier","Sia","Pop","Australia"],["Strangers","Sigrid","Pop","Norway"],["Nothing Compares 2 U","Sin\u00e9ad O'Connor","Pop","Ireland"],["Alors on danse - Radio Edit","Stromae","Pop","Belgium"],["greedy","Tate McRae","Pop","Canada"],["Love Story (Taylor\u2019s Version)","Taylor Swift","Pop","America"],["Blinding Lights","The Weeknd","Pop","Canada"],["HIT ME UP","Timethai","Pop","Thailand"],["Garota de lpanema","Tom Jobim","Pop","Brazil"],["It's Not Unusual","Tom Jones","Pop","United Kingdom"],["Quem Era Eu Sem Ti","Tony Carreira","Pop","Portugal"],["Talking Body","Tove Lo","Pop","Sweden"],["Nah Neh Nah","Vaya Con Dios","Pop","Belgium"],["Soweto","Victony;Tempoe","Pop","Nigeria"],["The Fox (What Does the Fox Say?)","Ylvis","Pop","Norway"],["\u591c\u306b\u99c6\u3051\u308b","YOASOBI","Pop","Japan"],["Lush Life","Zara Larsson","Pop","Sweden"],["Back To Black","Amy Winehouse","R&B","United Kingdom"],["Djadja","Aya Nakamura","R&B","France"],["Rush","Ayra Starr","R&B","Nigeria"],["love nwantiti (ah ah ah)","CKay","R&B","Nigeria"],["understand","OMAH LAY","R&B","Nigeria"],["Free Mind","Tems","R&B","Nigeria"],["Thunderstruck","AC/DC","Rock","Australia"],["Usseewa","Ado","Rock","Japan"],["Complicated","Avril Lavigne","Rock","Canada"],["Summer Of '69","Bryan Adams","Rock","Canada"],["The Final Countdown","Europe","Rock","Sweden"],["I Love You","Fontaines D.C.","Rock","Ireland"],["Great Southern Land","ICEHOUSE","Rock","Australia"],["Are You Gonna Be My Girl","Jet","Rock","Australia"],["Mas, Que Nada!","Jorge Ben Jor","Rock","Brazil"],["Besos En Guerra","Juanes","Rock","Colombia"],["Rosas","La Oreja de Van Gogh","Rock","Spain"],["Stairway to Heaven - Remaster","Led Zeppelin","Rock","United Kingdom"],["ZITTI E BUONI","M\u00e5neskin","Rock","Italy"],["Electric Boogie","Marcia Griffiths","Rock","Jamaica"],["Down Under","Men At Work","Rock","Australia"],["Stolen Dance","Milky Chance","Rock","Germany"],["Wonderwall - Remastered","Oasis","Rock","United Kingdom"],["Para Os Bra\u00e7os da Minha M\u00e3e","Pedro Abrunhosa;Comit\u00e9 Caviar;Caman\u00e9","Rock","Portugal"],["Bohemian Rhapsody - 2011 Remaster","Queen","Rock","United Kingdom"],["A paix\u00e3o (Segundo Nicolau da Viola)","Rui Veloso","Rock","Portugal"],["Rock You Like A Hurricane","Scorpions","Rock","Germany"],["Free Fall (Theme From KinnPorsche The Series)","Slot Machine","Rock","Thailand"],["Chasing Cars","Snow Patrol","Rock","United Kingdom"],["The Less I Know The Better","Tame Impala","Rock","Australia"],["Here Comes The Sun - Remastered 2009","The Beatles","Rock","United Kingdom"],["Lovefool","The Cardigans","Rock","Sweden"],["Breathless","The Corrs","Rock","Ireland"],["Linger - Remastered 2026","The Cranberries","Rock","Ireland"],["Breakeven","The Script","Rock","Ireland"],["\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19\u0e40\u0e25\u0e48\u0e19 \u0e44\u0e21\u0e48\u0e40\u0e25\u0e48\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e19 (Just Being Friendly) [feat. MILLI]","Tilly Birds;MILLI","Rock","Thailand"],["Monsoon","Tokio Hotel","Rock","Germany"],["I Still Haven't Found What I'm Looking For - Remastered 2007","U2","Rock","Ireland"],["seasons","wave to earth","Rock","South Korea"],["A Minha Casinha","Xutos & Pontap\u00e9s","Rock","Portugal"],["Tu jard\u00edn con enanitos","Melendi","Rock","Spain"]]},
 {id:"summersplash",name:"Summer Splash",old:true,passed:true,res:["seashells","seashell"],
@@ -8670,7 +8693,7 @@ function evNorm(d){
 }
 let ev=evNorm(),evDB=true,evSel=LS("tracker.evtab")||EVTS[0].id;
 /* tab icons: shown alone on phones, next to the name on wider screens */
-const EVICO={__old:"\ud83d\uddc2\ufe0f",halloween:"\ud83c\udf83",soundfall:"\ud83c\udf41",worldtour:"\u2708\ufe0f",summersplash:"\ud83c\udfd6\ufe0f",xxlfreshman:'<svg viewBox="0 0 24 24"><rect x="8" y="9" width="8" height="12" rx="2"/><path d="M10 9V6h4v3M11 6V3h2v3M17 4h.01M19 6h.01M19 2h.01"/></svg>'};
+const EVICO={__old:"\ud83d\uddc2\ufe0f",christmas:"\ud83c\udf84",halloween:"\ud83c\udf83",soundfall:"\ud83c\udf41",worldtour:"\u2708\ufe0f",summersplash:"\ud83c\udfd6\ufe0f",xxlfreshman:'<svg viewBox="0 0 24 24"><rect x="8" y="9" width="8" height="12" rx="2"/><path d="M10 9V6h4v3M11 6V3h2v3M17 4h.01M19 6h.01M19 2h.01"/></svg>'};
 const evCfg=()=>EVTS.find(x=>x.id===evSel)||EVTS[0];
 const evS=()=>ev.e[evCfg().id];
 const nfmt=n=>n.toLocaleString();
@@ -8682,6 +8705,8 @@ const EV_LEAF=document.getElementById("evLeafAdd"),EV_HOME=EV_LEAF.parentNode,EV
 function evPlaceLeaf(){
   if(EVMQ.matches)document.getElementById("evGrid").appendChild(EV_LEAF);
   else if(EV_LEAF.parentNode!==EV_HOME)EV_HOME.insertBefore(EV_LEAF,EV_HOME.firstChild);
+  /* even number of rewards: no free cell is left, so the button takes its own full-width row on desktop */
+  EV_LEAF.style.gridColumn=(EVMQ.matches&&evRw(evCfg()).length%2===0)?"1 / -1":"";
 }
 if(EVMQ.addEventListener)EVMQ.addEventListener("change",evPlaceLeaf);
 function evCard(cfg,s,t,[k,n,o,v]){
@@ -8781,8 +8806,8 @@ function renderEvent(){
   evPlaceLeaf();
   $("evTot").innerHTML="Total:<b>"+nfmt(t.n)+"</b>";
   const rs=cfg.res||["leaves","leaf"],cap=x=>x[0].toUpperCase()+x.slice(1);
-  const wc=cfg.id==="halloween"&&evWCfg(),wt=wc?evSum(wc,ev.e[wc.id].c):{coins:0,gems:0,n:0};
-  $("evTop").innerHTML=pStat("#eab308","coin","Total coins",nfmt(t.coins+wt.coins),wt.n?"Incl. wheel":"From event rewards")+pStat("#c084fc","gem","Total gems",nfmt(t.gems+wt.gems),wt.n?"Incl. wheel":"From event rewards")+pStat("#34d399","cube","Total "+rs[0],nfmt(t.n+s.extra),t.n+" from rewards"+(s.extra?" + "+s.extra+" without a reward":""));
+  const wt={coins:0,gems:0,n:0};[evWCfg(cfg),evGCfg(cfg)].forEach(x=>{if(x){const q=evSum(x,ev.e[x.id].c);wt.coins+=q.coins;wt.gems+=q.gems;wt.n+=q.n}});const wl=cfg.gifts?"Incl. wheel & gifts":"Incl. wheel";
+  $("evTop").innerHTML=pStat("#eab308","coin","Total coins",nfmt(t.coins+wt.coins),wt.n?wl:"From event rewards")+pStat("#c084fc","gem","Total gems",nfmt(t.gems+wt.gems),wt.n?wl:"From event rewards")+pStat("#34d399","cube","Total "+rs[0],nfmt(t.n+s.extra),t.n+" from rewards"+(s.extra?" + "+s.extra+" without a reward":""));
   $("evLeafAddT").textContent=cap(rs[1])+" (no reward)";$("evLeafSubT").textContent="Remove "+rs[1];
   $("evLeafSub").setAttribute("aria-label","Remove one "+rs[1]+" added without a reward");
   $("evUndo").disabled=!(s.log.length&&s.log[0].i>s.floor);
@@ -8800,7 +8825,7 @@ function renderEvent(){
     const hasRw=evRw(cfg).length>0;
   const over=!!cfg.passed;
   evRenderShop(cfg,s,t,rs);
-  evRenderWheel(cfg);
+  evRenderWheel(cfg);evRenderGift(cfg);
   evRenderRecent();
   if(window.evLiveDraw)evLiveDraw();
   evEndApply(cfg);
@@ -8822,16 +8847,26 @@ function renderEvent(){
     const x=evSum(cfg,h.c);
     return `<div class="pH"><div class="pHh"><b>${h.start?fmtD(h.start)+" \u2013 "+fmtD(h.t):"Saved "+fmtD(h.t)}</b><span class="pHt">${nfmt(x.n)} entries \u00b7 ${nfmt(x.n+h.extra)} ${esc(rs[0])} \u00b7 ${nfmt(x.coins)} coins \u00b7 ${nfmt(x.gems)} gems${evSpN(cfg,h.sp)?" \u00b7 "+nfmt(evSpent(cfg,h.sp))+" "+esc(rs[0])+" spent":""}</span><button type="button" class="x" data-hdel="${i}" aria-label="Delete entry">\u2715</button></div><div class="pHc">${evRw(cfg).filter(r=>h.c[r[0]]).map(r=>evpit(r,h.c[r[0]])).join("")}${(cfg.shop||[]).filter(r=>h.sp&&h.sp[r[0]]).map(r=>evspit(r[0],h.sp[r[0]])).join("")}</div></div>`}).join("")||'<div class="empty">No history yet. Resetting saves the current counts here.</div>';
 }
-/* Candy Wheel: a second tracker shown inside the Halloween tab (its data lives under the hidden "halloweenwheel" event) */
-const evWCfg=()=>EVTS.find(x=>x.id==="halloweenwheel");
+/* Wheel + gift trackers: extra trackers shown inside an event tab (their data lives under the hidden events named by cfg.wheel / cfg.gifts).
+   A wheel spin also counts as one purchase of cfg.wheelShop in the shop tracker, so the shop count follows the wheel. */
+const evWCfg=c=>{c=c||evCfg();return c.wheel&&EVTS.find(x=>x.id===c.wheel)||null};
+const evGCfg=c=>{c=c||evCfg();return c.gifts&&EVTS.find(x=>x.id===c.gifts)||null};
 function evRenderWheel(cfg){
-  const sec=$("evWheel"),on=cfg.id==="halloween"&&!!evWCfg();
+  const sec=$("evWheel"),w=evWCfg(cfg),on=!!w;
   sec.hidden=!on||evV!=="trk";if(!on)return;
-  const w=evWCfg(),s=ev.e[w.id],t=evSum(w,s.c);
+  const s=ev.e[w.id],t=evSum(w,s.c);
+  $("evWName").textContent=cfg.wheelName||w.name;$("evWSub").textContent=cfg.wheelSub||"Log each spin.";
   $("evWTot").innerHTML="Spins:<b>"+nfmt(t.n)+"</b>";
   $("evWGrid").innerHTML=evRw(w).map(r=>evCard(w,s,t,r)).join("");
   $("evWUndo").disabled=!(s.log.length&&s.log[0].i>s.floor);
   $("evWReset").disabled=!t.n;
+}
+/* keep the shop count in step with the wheel: +n spins = +n bought, undo/minus takes them back */
+function evWShop(d){
+  const c=evCfg();if(!c.wheelShop||!d)return;
+  const m=ev.e[c.id];
+  m.sp[c.wheelShop]=Math.min(9999,Math.max(0,(m.sp[c.wheelShop]||0)+d));
+  if(d>0&&!m.start)m.start=Date.now();
 }
 function evWBump(k,d){
   const w=evWCfg(),s=ev.e[w.id],cur=s.c[k],nx=Math.min(1e6,Math.max(0,cur+Math.trunc(d)));d=nx-cur;
@@ -8839,13 +8874,13 @@ function evWBump(k,d){
   if(!s.start)s.start=Date.now();
   s.c[k]=nx;s.seq++;
   s.log.unshift({i:s.seq,t:Date.now(),k,n:d,tot:evSum(w,s.c).n});
-  evTrim(s);
+  evTrim(s);evWShop(d);
   saveEvent();renderEvent();return true;
 }
 $("evWGrid").addEventListener("click",e2=>{const b=e2.target.closest("button[data-d]");if(!b||b.disabled)return;evWBump(b.dataset.k,+b.dataset.d)});
 $("evWGrid").addEventListener("change",e2=>{
   const i=e2.target.closest("input");if(!i)return;
-  const k=i.dataset.k,s=ev.e.halloweenwheel;
+  const k=i.dataset.k,s=ev.e[evWCfg().id];
   if(i.value.trim()===""){i.value=s.c[k];return}
   const v=Math.min(1e6,Math.max(0,Math.trunc(+i.value)||0));
   if(!evWBump(k,v-s.c[k]))i.value=s.c[k];
@@ -8853,15 +8888,59 @@ $("evWGrid").addEventListener("change",e2=>{
 $("evWGrid").addEventListener("focusin",e2=>{if(e2.target.matches("input"))e2.target.select()});
 $("evWUndo").onclick=()=>{
   const w=evWCfg(),s=ev.e[w.id],e=s.log[0];if(!e||e.i<=s.floor)return;
-  s.c[e.k]=Math.max(0,s.c[e.k]-e.n);s.log.shift();if(e.i===s.seq)s.seq--;
+  const before=s.c[e.k];
+  s.c[e.k]=Math.max(0,s.c[e.k]-e.n);evWShop(s.c[e.k]-before);
+  s.log.shift();if(e.i===s.seq)s.seq--;
   if(!evSum(w,s.c).n)s.start=0;
   saveEvent();renderEvent();
 };
 $("evWReset").onclick=()=>{
   const w=evWCfg(),s=ev.e[w.id];if(!evSum(w,s.c).n)return;
-  ask("Clear the Candy Wheel counts? They are saved to the wheel's history.",()=>{
+  ask("Clear the "+(evCfg().wheelName||"wheel")+" counts? They are saved to the wheel's history. The shop count is not changed.",()=>{
     const h={t:Date.now(),start:s.start,c:{...s.c},extra:0,sp:{}};
     ev.e[w.id]={c:evCnt(w),extra:0,sp:evSp(w),start:0,got:{},log:s.log,seq:s.seq,floor:s.seq,rcut:s.rcut,history:[h,...s.history]};
+    saveEvent();renderEvent();
+  });
+};
+/* Gift rewards tracker */
+function evRenderGift(cfg){
+  const sec=$("evGift"),g=evGCfg(cfg),on=!!g;
+  sec.hidden=!on||evV!=="trk";if(!on)return;
+  const s=ev.e[g.id],t=evSum(g,s.c);
+  $("evGTot").innerHTML="Gifts:<b>"+nfmt(t.n)+"</b>";
+  $("evGGrid").innerHTML=evRw(g).map(r=>evCard(g,s,t,r)).join("");
+  $("evGUndo").disabled=!(s.log.length&&s.log[0].i>s.floor);
+  $("evGReset").disabled=!t.n;
+}
+function evGBump(k,d){
+  const g=evGCfg(),s=ev.e[g.id],cur=s.c[k],nx=Math.min(1e6,Math.max(0,cur+Math.trunc(d)));d=nx-cur;
+  if(!d)return false;
+  if(!s.start)s.start=Date.now();
+  s.c[k]=nx;s.seq++;
+  s.log.unshift({i:s.seq,t:Date.now(),k,n:d,tot:evSum(g,s.c).n});
+  evTrim(s);
+  saveEvent();renderEvent();return true;
+}
+$("evGGrid").addEventListener("click",e2=>{const b=e2.target.closest("button[data-d]");if(!b||b.disabled)return;evGBump(b.dataset.k,+b.dataset.d)});
+$("evGGrid").addEventListener("change",e2=>{
+  const i=e2.target.closest("input");if(!i)return;
+  const k=i.dataset.k,s=ev.e[evGCfg().id];
+  if(i.value.trim()===""){i.value=s.c[k];return}
+  const v=Math.min(1e6,Math.max(0,Math.trunc(+i.value)||0));
+  if(!evGBump(k,v-s.c[k]))i.value=s.c[k];
+});
+$("evGGrid").addEventListener("focusin",e2=>{if(e2.target.matches("input"))e2.target.select()});
+$("evGUndo").onclick=()=>{
+  const g=evGCfg(),s=ev.e[g.id],e=s.log[0];if(!e||e.i<=s.floor)return;
+  s.c[e.k]=Math.max(0,s.c[e.k]-e.n);s.log.shift();if(e.i===s.seq)s.seq--;
+  if(!evSum(g,s.c).n)s.start=0;
+  saveEvent();renderEvent();
+};
+$("evGReset").onclick=()=>{
+  const g=evGCfg(),s=ev.e[g.id];if(!evSum(g,s.c).n)return;
+  ask("Clear the gift reward counts? They are saved to the gift history.",()=>{
+    const h={t:Date.now(),start:s.start,c:{...s.c},extra:0,sp:{}};
+    ev.e[g.id]={c:evCnt(g),extra:0,sp:evSp(g),start:0,got:{},log:s.log,seq:s.seq,floor:s.seq,rcut:s.rcut,history:[h,...s.history]};
     saveEvent();renderEvent();
   });
 };
@@ -8869,15 +8948,15 @@ let evEndOpen={};
 function evEndApply(cfg){
   const on=!!cfg.ended;
   $("evOverNote").hidden=!on;
-  [["evRewards","tracker"],["evShopTrk","shop tracker"],["evWheel","wheel tracker"]].forEach(([id,nm])=>{
+  [["evRewards","tracker"],["evShopTrk","shop tracker"],["evWheel","wheel tracker"],["evGift","gift tracker"]].forEach(([id,nm])=>{
     const sec=$(id),b=sec.querySelector(".evEndTg"),open=!!evEndOpen[id];
     sec.classList.toggle("evEnded",on);sec.classList.toggle("evCollapsed",on&&!open);
     b.hidden=!on;b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",(open?"Collapse ":"Expand ")+nm);
     b.firstElementChild.style.transform=open?"rotate(180deg)":"";
   });
   if(!on)return;
-  ["evGrid","evShopGrid","evWGrid"].forEach(id=>$(id).querySelectorAll("button,input").forEach(e=>{e.disabled=true}));
-  ["evLeafAdd","evLeafSub","evUndo","evReset","evLive","evWUndo","evWReset"].forEach(id=>{$(id).disabled=true});
+  ["evGrid","evShopGrid","evWGrid","evGGrid"].forEach(id=>$(id).querySelectorAll("button,input").forEach(e=>{e.disabled=true}));
+  ["evLeafAdd","evLeafSub","evUndo","evReset","evLive","evWUndo","evWReset","evGUndo","evGReset"].forEach(id=>{$(id).disabled=true});
 }
 $("evPaneTrk").addEventListener("click",ev2=>{
   const b=ev2.target.closest(".evEndTg");if(!b)return;
@@ -11593,6 +11672,7 @@ $("ovGrid").addEventListener("keydown",e=>{
    Newest first. To record a new version, add an entry at the top: [version, "YYYY-MM-DD", [changes...]].
    The first entry is shown as the current version in Profile. Releases up to 0.1.14 were 0.1.X; from 0.2 on, add each new version at the top. */
 const VERSIONS=[
+["0.9.1","2026-12-08",["Moved World Tour to Older events.","Added the Christmas event tab with separate trackers for Ornament rewards, Gift rewards, Christmas Wheel rewards and the Christmas shop.","Logging a wheel result now automatically adds a spin to the Christmas Wheel count in the shop tracker (undo removes it again).","Added the 30 Christmas Bash epics to the Collectables list, plus a condensed Info tab."]],
 ["0.9","2026-12-03",["Introducing Epic Maker: design your own epic card with a live preview.","Pick a rarity (Common, Uncommon or Rare) and an edition (Standard, Day 1 or Week 1).","Add a cover or Canvas from a Spotify link, or upload your own.","Set the genre, comments and number tags, or leave them empty to hide them.","Full screen mode for screen recording the card."]],
 ["0.8.11","2026-11-24",["Small UI changes to quest & gempic trackers."]],
 ["0.8.10","2026-11-18",["Backend optimizations for faster, more reliable saving.","Small UI updates, including a cleaner top bar on mobile.","Added a Last 24 Hours history to the Pass, Gempic and Quest trackers."]],
