@@ -7015,7 +7015,9 @@ document.addEventListener("visibilitychange",sdAccWake);window.addEventListener(
     window.sdLast={secs:Number(secs.toFixed(2)),top:res.slice(0,3).map(function(r){return {title:r.title,artist:r.artist,score:Number(r.score.toFixed(3))}})};
     const topArt=String(top.artist||"").trim().toLowerCase();
     /* near-ties by the same artist (other-language versions, remasters, live cuts) are the same song, so they don't block a clear match */
-    const closeN=res.filter(function(r){return r.score>=top.score-margin&&(r===top||String(r.artist||"").trim().toLowerCase()!==topArt)}).length;
+    /* the same track indexed under several credited artists (a collab listed once per artist) is also the same song */
+    const sameTrack=function(a,b){return !!((a.sid&&a.sid===b.sid)||(a.prev&&a.prev===b.prev))};
+    const closeN=res.filter(function(r){return r.score>=top.score-margin&&(r===top||(String(r.artist||"").trim().toLowerCase()!==topArt&&!sameTrack(r,top)))}).length;
     const clear=top.score>=0.8&&closeN===1;
     if(!clear)sdRptShow(true);
     const head=(total>1?'Best of '+total+' clips (clip '+n+')':'Clip')+' \u00b7 '+secs.toFixed(2)+'s of audio';
