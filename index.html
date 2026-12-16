@@ -3398,7 +3398,8 @@ button:not(:disabled):not([aria-expanded]):active,.tile:active,label.chk:active,
 #tab-artist button:disabled{opacity:.54;cursor:default}
 #tab-artist a{color:var(--ac)}
 #tab-artist .toolbar,#tab-artist .brand,#tab-artist .utilities,#tab-artist .row,#tab-artist .actions,#tab-artist footer,#tab-artist footer button,#loader,#tab-artist dialog header,#tab-artist .arbar,#tab-artist .matchline{display:flex;gap:10px;align-items:center}
-#tab-artist .toolbar,#tab-artist footer,#loader,#tab-artist dialog header{justify-content:space-between}
+#tab-artist .toolbar,#tab-artist footer,#tab-artist dialog header{justify-content:space-between}
+#loader{justify-content:center}
 #tab-artist .toolbar{margin-bottom:27px}
 #tab-artist .brand{gap:13px}
 #tab-artist .brand .sci{height:48px;width:48px;border-radius:14px}
@@ -4725,7 +4726,7 @@ body.guest .top #guestBack .lgS{display:inline}
 </details>
 
 <div id="arMsg" role="status" class="note"></div>
-<div id="loader" hidden><button id="stop" class="small">Stop</button></div>
+
 <div id="arHead"></div>
 <div id="arNote" class="note"></div>
 <div class="arTools"><select id="arSort" class="arSort" title="Sort by" aria-label="Sort by" hidden><option value="album">By album</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">A to Z</option><option value="long">Longest</option><option value="short">Shortest</option><option value="artist">Artist (featured)</option></select>
@@ -4736,7 +4737,7 @@ body.guest .top #guestBack .lgS{display:inline}
 <div class="note">Saved only in this browser. A song whose title or album name contains an excluded word moves to the Excluded tab.</div>
 </details></div>
 
-<div class="arGrid" id="arGrid"></div>
+<div class="arGrid" id="arGrid"></div><div id="loader" hidden><button id="stop" class="small">Stop</button></div>
 <footer><button id="mode" type="button" hidden><span class="dot"></span><span id="modeLabel">Checking album lookup…</span><span class="onlyMe">Only you</span></button><span id="sourceLabel"></span></footer>
 <div class="utilities" id="arUtil" hidden>
 <button id="activity" title="Activity log" aria-label="Activity log"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span>Activity</span></button>
@@ -5455,16 +5456,18 @@ function queueSave(k){
 /* +/- buttons add to the value that is in the database right now, so a stale screen cannot overwrite another device */
 function queueDelta(k,d){
   pendDelta[k]=(pendDelta[k]||0)+d;dirty.add("d"+k);
-  clearTimeout(deltaTimers[k]);deltaTimers[k]=setTimeout(()=>flushDelta(k),400);
+  clearTimeout(deltaTimers[k]);deltaTimers[k]=setTimeout(()=>{deltaChain=deltaChain.then(()=>flushDelta(k)).catch(()=>{})},400);
 }
+/* one read + write at a time: a second save must not read the number before the first one has written it */
+let deltaChain=Promise.resolve();
 async function flushDelta(k){
   const d=pendDelta[k]||0;pendDelta[k]=0;
   if(!d){dirty.delete("d"+k);return}
   const r=await track(sb.from("shiny_state").select(col[k]).eq("id",1).single());
-  if(!r||!r.data){dirty.delete("d"+k);return}
+  if(!r||!r.data){if(!pendDelta[k])dirty.delete("d"+k);return}
   const nv=Math.max(0,(Number(r.data[col[k]])||0)+d);
   const u=await track(sb.from("shiny_state").update({[col[k]]:nv,updated_at:new Date().toISOString()}).eq("id",1));
-  dirty.delete("d"+k);
+  if(!pendDelta[k])dirty.delete("d"+k);
   if(u&&!pendDelta[k]){s[k]=nv;els[k].value=nv;committed[k]=nv;calc()}
 }
 const shStep=()=>Math.max(1,Math.floor(Number($("shStep").value))||1);
@@ -8678,6 +8681,7 @@ async function badSession(msg){
 }
 async function loadAll(quiet){
   if(!quiet)setStatus("Loading...");
+  const g0=wRev,saving=inflight>0; /* to spot saves that overlap this reload */
   if(quiet||!psP)psBegin();
   const hp=loadHome(); /* home layout starts loading right away, in parallel with everything else */
   const [st,lg,ss,ep,sl]=await Promise.all([
@@ -8689,6 +8693,8 @@ async function loadAll(quiet){
   ]);
   const err=st.error||lg.error||ss.error||ep.error||sl.error;
   if(err){if(isAuthErr(err)){badSession();return false}ovReady=true;setStatus("Load failed: "+err.message,true);return false}
+  /* something was saved or tapped while loading, so this data may be old: drop it and try again */
+  if(quiet&&(saving||wRev!==g0||dirty.size>0)){psEnd();scheduleRefresh(800);return false}
   if(!st.data)await sb.from("shiny_state").insert({id:1});
   const r=st.data||{};
   s={bought:r.bought??0,twoToOne:r.two_to_one??0,oneOne:r.one_one??0,commons:r.commons??0,uncommons:r.uncommons??0,rares:r.rares??0,misc:r.misc??0,start:r.start_date||"",oneOnePrice:r.one_one_price??1000,commonPrice:r.common_price??4000,uncommonPrice:r.uncommon_price??6000,rarePrice:r.rare_price??8000,costEach:r.cost_each??1250};
