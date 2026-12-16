@@ -10303,6 +10303,28 @@ async function canvas(id,signal){
  throw Error('Canvas Downloader returned an unfamiliar page.');
 }
 
+/* permanent song -> Spotify ID store: localStorage, synced to Supabase table ar_song_ids */
+let songIds=read('songIds',{}),songIdsP=null;
+const songDB=()=>typeof sb!=='undefined'&&!isGuest();
+function loadSongIds(){
+ if(!songDB())return Promise.resolve();
+ return songIdsP||=(async()=>{
+  for(let i=0;;i+=1000){
+   const {data,error}=await sb.from('ar_song_ids').select('song_key,spotify_id').order('song_key').range(i,i+999);
+   if(error)throw error;
+   data.forEach(r=>{songIds[r.song_key]=r.spotify_id});
+   if(data.length<1000)break;
+  }
+  write('songIds',songIds);
+ })().catch(e=>{songIdsP=null;log('Saved IDs not synced: '+e.message,'warn')});
+}
+async function saveSongId(t,id){
+ const k=key(t);if(!valid(id)||songIds[k]===id)return;
+ songIds[k]=id;write('songIds',songIds);
+ if(!songDB())return;
+ const {error}=await sb.from('ar_song_ids').upsert({song_key:k,spotify_id:id,artist:t.artist,title:t.title},{onConflict:'user_id,song_key'});
+ if(error)log('Saved ID not synced: '+error.message,'warn');
+}
 async function resolveTrack(t,signal){
  const seen=new Set(),matches=[],out=t,errors=[];
  const step=label=>{signal.throwIfAborted();progress(t,label)};
@@ -10331,6 +10353,14 @@ async function resolveTrack(t,signal){
    }
   }
   return false;
+ }
+ await loadSongIds();signal.throwIfAborted();
+ const known=songIds[key(t)];
+ if(valid(known)){
+  step('Checking Canvas Downloader · '+known);
+  try{t.found={id:known,source:'Saved ID',url:await canvas(known,signal)}}
+  catch(e){note(e);t.found={id:known,source:'Saved ID',error:e.message}}
+  return;
  }
  const stored=cache[key(t)];
  if(stored&&Date.now()-stored.time<7*86400000&&await tryIds('Saved match',()=>stored.matches.map(m=>m.id)))return;
@@ -10966,6 +10996,7 @@ async function pump(){
   log('Matching '+t.artist+' — '+t.title);
   try{
    await resolveTrack(t,signal);
+   if(!signal.aborted&&t.found?.id)saveSongId(t,t.found.id);
    if(!signal.aborted&&t.found?.url){
     arC[t.id]={...t.found,at:Date.now()};saveSmall('canvases',arC,500);
    }
@@ -11167,6 +11198,7 @@ $('prefs').onsubmit=e=>{
  $('settings').click();message('Settings saved. Reload the artist to apply release limits.');if(AR.d){report();rebuild()}
 };
 $('arClr').onclick=()=>{
+ songIds={};songIdsP=null;write('songIds',{});if(songDB())sb.from('ar_song_ids').delete().neq('song_key','').then(()=>{});
  arC={};cache={};mappings={};memo.clear();write('canvases',{});write('dynamic',{});write('mappings',{});
  if(AR.d){
   cancelCards();delete AR.d.a.artistIds;delete AR.d.a.checkedArtist;
