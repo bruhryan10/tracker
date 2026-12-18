@@ -2056,6 +2056,11 @@ button:not(:disabled):not([aria-expanded]):active,.tile:active,label.chk:active,
 #tab-reports .rptTitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 #tab-reports .rptTitle b{font-size:18px}
 #tab-reports .rptRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#tab-reports .spRow{flex-wrap:nowrap;align-items:center}
+#tab-reports .spRow input{flex:1;min-width:0;padding:9px 12px;font-size:14px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:inherit}
+#tab-reports #spHist button{display:block;width:100%;text-align:left;margin:0 0 6px;padding:8px 10px;font-size:13px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:inherit;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tab-reports .spId{align-items:center;gap:8px;margin:4px 0}
+#tab-reports .spId code{padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);font-size:14px;user-select:all;-webkit-user-select:all}
 #tab-reports .rptSeg{display:flex;gap:4px;padding:3px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
 #tab-reports .rptSeg button{margin:0;padding:7px 12px;font-size:13px;font-weight:600;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--mut);cursor:pointer}
 #tab-reports .rptSeg button.on{background:var(--ac);color:#fff}
@@ -4922,7 +4927,7 @@ body.guest .top #guestBack .lgS{display:inline}
 <section class="card rptHead">
 <div class="rptTitle"><b>Admin</b><span class="note" id="rptMsg" role="status"></span></div>
 <div class="note admSub">Usage analytics and user reports for the Song Guesser and Artist Guesser.</div>
-<div class="rptRow"><div class="rptSeg" id="admSeg"><button type="button" data-v="an" class="on">Analytics</button><button type="button" data-v="rp">Reports</button><button type="button" data-v="pip">Controls Test</button></div></div>
+<div class="rptRow"><div class="rptSeg" id="admSeg"><button type="button" data-v="an" class="on">Analytics</button><button type="button" data-v="rp">Reports</button><button type="button" data-v="pip">Controls Test</button><button type="button" data-v="sp">Spotify</button></div></div>
 </section>
 <div id="admAn">
 <section class="card rptHead admCtl">
@@ -4945,6 +4950,15 @@ body.guest .top #guestBack .lgS{display:inline}
 <div class="rptRow"><button type="button" class="rb" id="rptRefresh">Refresh</button><button type="button" class="rb bad" id="rptClear">Clear all done</button></div>
 </section>
 <div id="rptList"></div>
+</div>
+<div id="admSp" hidden>
+<section class="card rptHead">
+<div class="note">Paste a Spotify song link to load its preview player. The embed plays the preview clip, and a full song if you are signed in to Spotify in this browser.</div>
+<div class="rptRow spRow"><input type="text" id="spUrl" placeholder="https://open.spotify.com/track/..." aria-label="Spotify song URL" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="rb ok" id="spGo">Look up</button><button type="button" class="rb" id="spClr">Clear</button></div>
+<div class="note admStat" id="spMsg" role="status"></div>
+</section>
+<section class="card admSec" id="spOutSec" hidden><h3 id="spTitle">Preview</h3><div class="rptRow spId"><span class="note">Song ID</span><code id="spId"></code><button type="button" class="rb" id="spCopy">Copy</button></div><iframe id="spFrame" title="Spotify preview" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius:12px;border:0;margin-top:8px"></iframe></section>
+<section class="card admSec" id="spHistSec" hidden><h3>Recent lookups</h3><div id="spHist"></div></section>
 </div>
 <div id="admPip" hidden>
 <section class="card rptHead">
@@ -6918,11 +6932,18 @@ document.addEventListener("visibilitychange",sdAccWake);window.addEventListener(
   function topResults(res,k){
     const scores=res.scores;
     const idx=Array.from(scores.keys()).sort(function(a,b){return scores[b]-scores[a];});
-    const seen=new Set(),out=[];
+    const seen=new Set(),seenSid=new Set(),kept=[],out=[];
+    const nt=function(x){return String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")};
     for(const i of idx){
       if(scores[i]<0)break;
       const s=sdx.h.songs[i];
       if(seen.has(s[2]))continue;
+      /* a collab listed once per credited artist: same Spotify track, or same title with an identical score (identical audio) */
+      if(s[3]&&seenSid.has(s[3]))continue;
+      const tn=nt(s[0]);
+      if(kept.some(function(k){return k[0]===tn&&Math.abs(k[1]-scores[i])<0.0005}))continue;
+      kept.push([tn,scores[i]]);
+      if(s[3])seenSid.add(s[3]);
       seen.add(s[2]);
       out.push({title:s[0],artist:s[1],sid:s[3]||"",prev:s[4]||"",score:scores[i],offset:res.shifts[i]*sdx.h.hop/sdx.h.sr});
       if(out.length>=k)break;
@@ -7305,7 +7326,9 @@ document.addEventListener("visibilitychange",sdAccWake);window.addEventListener(
     const topArt=String(top.artist||"").trim().toLowerCase();
     /* near-ties by the same artist (other-language versions, remasters, live cuts) are the same song, so they don't block a clear match */
     /* the same track indexed under several credited artists (a collab listed once per artist) is also the same song */
-    const sameTrack=function(a,b){return !!((a.sid&&a.sid===b.sid)||(a.prev&&a.prev===b.prev))};
+    /* identical preview audio gives an identical score, so the same title with the same score is the same recording even when the ids or links differ */
+    const nt=function(x){return String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")};
+    const sameTrack=function(a,b){return !!((a.sid&&a.sid===b.sid)||(a.prev&&a.prev===b.prev)||(Math.abs(a.score-b.score)<0.0005&&nt(a.title)===nt(b.title)))};
     const closeN=res.filter(function(r){return r.score>=top.score-margin&&(r===top||(String(r.artist||"").trim().toLowerCase()!==topArt&&!sameTrack(r,top)))}).length;
     const clear=top.score>=0.8&&closeN===1;
     if(!clear)sdRptShow(true);
@@ -7729,9 +7752,9 @@ document.addEventListener("visibilitychange",sdAccWake);window.addEventListener(
   }
   function setView(v){
     view=v;
-    q("admAn").hidden=v!=="an";q("admRp").hidden=v!=="rp";q("admPip").hidden=v!=="pip";
+    q("admAn").hidden=v!=="an";q("admRp").hidden=v!=="rp";q("admPip").hidden=v!=="pip";q("admSp").hidden=v!=="sp";
     q("admSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-    if(v==="an")load();else if(v==="rp"){if(typeof rptLoad==="function")rptLoad()}else if(typeof pipOpen==="function")pipOpen();
+    if(v==="an")load();else if(v==="rp"){if(typeof rptLoad==="function")rptLoad()}else if(v==="pip"){if(typeof pipOpen==="function")pipOpen()}
   }
   q("admSeg").onclick=e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)};
   q("admDays").onclick=e=>{const b=e.target.closest("button");if(!b)return;days=+b.dataset.d;q("admDays").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));load()};
@@ -7750,6 +7773,57 @@ document.addEventListener("visibilitychange",sdAccWake);window.addEventListener(
     foldLbl();
   };
   window.admOpen=function(){setView(view)};
+})();
+
+/* ---------- Admin: Spotify preview lookup ---------- */
+(function(){
+  const q=id=>document.getElementById(id);
+  let hist=[];
+  try{hist=JSON.parse(LS("tracker.spHist")||"[]")}catch(e){}
+  const msg=(t,bad)=>{const m=q("spMsg");if(m){m.textContent=t||"";m.style.color=bad?"#ef4444":""}};
+  function parse(raw){
+    raw=String(raw||"").trim();
+    let m=raw.match(/^spotify:track:([A-Za-z0-9]{22})$/);
+    if(m)return m[1];
+    m=raw.match(/^(?:https?:\/\/)?(?:open|play)\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?track\/([A-Za-z0-9]{22})(?:[/?#].*)?$/i);
+    return m?m[1]:null;
+  }
+  function renderHist(){
+    const sec=q("spHistSec"),box=q("spHist");
+    sec.hidden=!hist.length;box.innerHTML="";
+    hist.forEach(h=>{
+      const b=document.createElement("button");b.type="button";
+      b.textContent=h.name||("track/"+h.id);
+      b.onclick=()=>{q("spUrl").value="https://open.spotify.com/track/"+h.id;go()};
+      box.appendChild(b);
+    });
+  }
+  async function go(){
+    const id=parse(q("spUrl").value);
+    if(!id){msg("That does not look like a Spotify song link. Use a link like https://open.spotify.com/track/...",true);return}
+    msg("");
+    const url="https://open.spotify.com/track/"+id;
+    q("spFrame").src="https://open.spotify.com/embed/track/"+id;
+    q("spOutSec").hidden=false;
+    q("spTitle").textContent="Preview";q("spId").textContent=id;q("spCopy").textContent="Copy";
+    let name="";
+    try{
+      const r=await fetch("https://open.spotify.com/oembed?url="+encodeURIComponent(url));
+      if(r.ok){const j=await r.json();name=j.title||"";if(name)q("spTitle").textContent=name}
+    }catch(e){}
+    hist=hist.filter(h=>h.id!==id);hist.unshift({id:id,name:name});hist=hist.slice(0,10);
+    LS("tracker.spHist",JSON.stringify(hist));renderHist();
+  }
+  q("spCopy").onclick=async()=>{
+    const t=q("spId").textContent,b=q("spCopy");
+    try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(e){
+      const r=document.createRange();r.selectNodeContents(q("spId"));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);b.textContent="Selected"}
+  };
+  q("spGo").onclick=go;
+  q("spUrl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go()}});
+  q("spUrl").addEventListener("paste",()=>setTimeout(()=>{if(parse(q("spUrl").value))go()},0));
+  q("spClr").onclick=()=>{q("spUrl").value="";q("spFrame").src="about:blank";q("spOutSec").hidden=true;msg("")};
+  renderHist();
 })();
 
 /* ---------- Admin: Now Playing counter test ---------- */
