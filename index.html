@@ -4844,6 +4844,8 @@ body.guest .top #guestBack .lgS{display:inline}
 <div class="pfRow col" id="startBox"><div class="pfl"><b>Start page</b><span>Open this tab when I start the website</span></div>
 <select id="startSel" class="pfSel"></select>
 <div class="note" id="startMsg">Saved on this device. Refreshing the page still keeps the tab you are on.</div></div>
+<div class="pfRow col" id="sdDefBox" hidden><div class="pfl"><b>Default genre</b><span>Preselected when Song Guesser opens</span></div>
+<select id="sdDefSel" class="pfSel" aria-label="Default genre"><option value="">Last used</option><option value="rock">Rock</option><option value="pop">Pop</option></select></div>
 <div id="arSetBox" hidden><label class="pfRow pfSw" for="arShowSet"><div class="pfl"><b>Artist tracker settings</b><span>Show the Settings panel on the Artist tab</span></div><input type="checkbox" id="arShowSet"><span class="sw"></span></label></div>
 <label class="pfRow pfSw" for="pfConfirm"><div class="pfl"><b>Ask before resetting or deleting</b><span>Turn off to skip the confirmation popups. Importing a backup always asks.</span></div><input type="checkbox" id="pfConfirm"><span class="sw"></span></label>
 <label class="pfRow pfSw" for="pfHaptic"><div class="pfl"><b>Vibrate on tap</b><span>A tiny buzz when you press buttons (Android phones only)</span></div><input type="checkbox" id="pfHaptic"><span class="sw"></span></label>
@@ -5347,7 +5349,7 @@ const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
    Personal settings and epic / set view choices follow the account across devices. localStorage stays as the fast local copy.
    Each key carries a timestamp, so the newest change wins per key (firstSeen keeps the earliest date instead).
    Filters, limits, Spotify settings, open/closed panels and the current tab/sub-tab stay on this device on purpose. */
-const PREF_KEYS=["theme","palette","startTab","noConfirm","step.shiny","step.ads","step.gempic","step.quest","step.misc","firstSeen","epdone","set","setSort","setMode","nf","epcomp","epnh","hubShowHid"];
+const PREF_KEYS=["theme","palette","startTab","noConfirm","step.shiny","step.ads","step.gempic","step.quest","step.misc","firstSeen","epdone","set","setSort","setMode","nf","epcomp","epnh","hubShowHid","sdDefault"];
 let prefOn=false,prefTimer=null,prefTries=0,prefMeta={};
 const prefLoadMeta=()=>{try{prefMeta=JSON.parse(localStorage.getItem("tracker.prefT")||"{}")||{}}catch(e){prefMeta={}}};
 prefLoadMeta();
@@ -5396,6 +5398,7 @@ function prefApply(ks){
     case "nf":{const v=g("nf");nf=["nl","ly"].includes(v)?v:"num";[...$("nfBar").children].forEach(x=>x.classList.toggle("on",x.dataset.nf===nf));break}
     case "epcomp":EP.comp=g("epcomp")!=="0";epCompSync();break;
     case "epnh":EP.nh=g("epnh")!=="0";$("epNoHold").setAttribute("aria-checked",EP.nh);break;
+    case "sdDefault":sdApplyGenre();break;
     case "hubShowHid":hubShowHid=g("hubShowHid")==="1";$("hubShowHid").checked=hubShowHid;break;
     case "step.shiny":$("shStep").value=g("step.shiny")||g("step.commons")||"1";break;
     case "step.ads":$("adAmt").value=g("step.ads")||"1";break;
@@ -5405,6 +5408,13 @@ function prefApply(ks){
   }}catch(e){}});
   /* if the trackers are already showing (a late pull), redraw them */
   try{if(ovReady&&ks.length){renderEpics();renderQuest();renderGempic();renderSets()}}catch(e){}
+}
+/* Song Guesser genre on load: the chosen default, otherwise the last one used */
+function sdApplyGenre(){
+  const g=$("sdGenre");if(!g)return;
+  const ok=v=>!!v&&Array.prototype.some.call(g.options,o=>o.value===v);
+  const d=LS("tracker.sdDefault"),v=ok(d)?d:LS("tracker.sdGenre");
+  if(ok(v)){g.value=v;g.dispatchEvent(new Event("sdapply"))}
 }
 const prefRead=async()=>{
   const r=await Promise.race([sb.from("pass_state").select("data").eq("id",14).maybeSingle(),new Promise((_,j)=>setTimeout(()=>j(new Error("timeout")),3000))]);
@@ -7232,8 +7242,8 @@ document.addEventListener("visibilitychange",sdAccWake);window.addEventListener(
   };
   (function(){
     const g=$("sdGenre");if(!g)return;
-    const saved=LS("tracker.sdGenre");
-    if(saved&&Array.prototype.some.call(g.options,function(o){return o.value===saved}))g.value=saved;
+    g.addEventListener("sdapply",updateRun);
+    sdApplyGenre();
     g.addEventListener("change",function(){LS("tracker.sdGenre",g.value);updateRun()});
   })();
   ["sdHintA","sdHintS"].forEach(function(id){
@@ -12866,6 +12876,7 @@ function pfRender(){
   const pc=LS("tracker.palette"),pcur=PF_PAL.some(x=>x[0]===pc)?pc:"default";
   $("pfPal").innerHTML=PF_PAL.map(([id,n,bg,ac])=>`<button type="button" data-p="${id}" class="${id===pcur?"on":""}" aria-pressed="${id===pcur}"><i style="background:linear-gradient(135deg,${bg} 50%,${ac} 50%)"></i>${n}</button>`).join("");
   $("pfConfirm").checked=LS("tracker.noConfirm")!=="1";
+  $("sdDefBox").hidden=!canSound();$("sdDefSel").value=LS("tracker.sdDefault")||"";
   $("pfHaptic").checked=LS("tracker.haptics")==="1";
   /* trackers */
   $("pfTr").innerHTML=PF_TR.filter(([id])=>id!=="sound"||canSound()).map(([id,n])=>{
@@ -12884,6 +12895,7 @@ $("pfPal").addEventListener("click",e=>{
   const b=e.target.closest("button[data-p]");if(!b)return;
   LS("tracker.palette",b.dataset.p);pfApplyPalette(b.dataset.p);pfRender();
 });
+$("sdDefSel").onchange=()=>{LS("tracker.sdDefault",$("sdDefSel").value);sdApplyGenre()};
 $("pfConfirm").onchange=()=>LS("tracker.noConfirm",$("pfConfirm").checked?"0":"1");
 $("pfHaptic").onchange=()=>{LS("tracker.haptics",$("pfHaptic").checked?"1":"0");if($("pfHaptic").checked&&navigator.vibrate)navigator.vibrate(15)};
 document.addEventListener("click",e=>{if(LS("tracker.haptics")==="1"&&navigator.vibrate&&e.target.closest&&e.target.closest("button"))navigator.vibrate(8)},true);
