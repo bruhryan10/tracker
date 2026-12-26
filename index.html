@@ -3300,17 +3300,30 @@ button:not(:disabled):not([aria-expanded]):active,.tile:active,label.chk:active,
 #arLy .box{animation:pop .22s ease}
 #tab-artist .sci{--c:var(--ac);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent)}
 #tab-artist .sci svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#tab-artist .epSets{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}
+#tab-artist .epSets{display:flex;flex-wrap:nowrap;gap:10px;align-items:flex-start;margin:4px 0 14px;position:relative}
+#tab-artist .epPick{flex:1 1 0;min-width:0}
+#tab-artist .epAct{display:flex;gap:10px;flex:none;margin-left:auto}
 #tab-artist .epSets button{margin:0;height:46px;padding:0 18px;border-radius:12px;display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;background:var(--card);border:1px solid var(--bd);color:var(--tx);flex:0 1 auto}
 #tab-artist .epSets button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tab-artist .epSets button:hover{border-color:color-mix(in srgb,var(--ac) 50%,var(--bd))}
 #tab-artist .epSets button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 22%,var(--card));box-shadow:0 0 0 1px var(--ac),0 4px 16px color-mix(in srgb,var(--ac) 30%,transparent)}
 #tab-artist .epSets .dash{border-style:dashed;color:var(--mut);font-weight:600;text-transform:none;letter-spacing:0}
-#tab-artist .epSets .man{margin-left:auto;font-weight:600;text-transform:none;letter-spacing:0}
+#tab-artist .epSets .man{font-weight:600;text-transform:none;letter-spacing:0}
 #tab-artist .epSets .man.on{background:var(--card);box-shadow:none}
-@media (max-width:520px){#tab-artist .epSets button{height:42px;padding:0 12px;font-size:13px}}
-#tab-artist #arPresets{display:contents}
-#tab-artist .epSets .setn{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tab-artist .epSets .setn{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tab-artist .epSets .arPk{width:100%;justify-content:space-between;text-align:left}
+#tab-artist .epSets .arPk .setn{flex:1 1 auto}
+#tab-artist .epSets .arPk .setc{flex:none;font-size:12px;font-weight:600;color:var(--mut);text-transform:none;letter-spacing:0;margin-left:auto}
+#tab-artist .epSets .arPk svg{transition:transform .15s}
+#tab-artist .epSets .arPk[aria-expanded="true"]{border-color:var(--ac)}
+#tab-artist .epSets .arPk[aria-expanded="true"] svg:not(.bm){transform:rotate(180deg)}
+#tab-artist #arMenu{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;box-shadow:0 14px 36px rgba(0,0,0,.45);max-height:60vh;overflow-y:auto}
+#tab-artist #arMenu[hidden],#tab-artist #arQ[hidden]{display:none}
+#tab-artist #arQ{width:100%;height:40px;margin:0 0 10px;padding:0 12px;border-radius:10px;font-size:14px}
+#tab-artist #arPresets{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#tab-artist #arPresets button{width:100%;justify-content:flex-start;height:auto;min-height:42px;padding:8px 14px;text-align:left;font-size:13px}
+#tab-artist #arPresets .setn{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+@media (max-width:520px){#tab-artist #arPresets{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#tab-artist .epSets,#tab-artist .epAct{gap:8px}#tab-artist .epSets button{height:42px;padding:0 12px;font-size:13px}#tab-artist .epSets .dash,#tab-artist .epSets .man{width:42px;padding:0;justify-content:center;gap:0}#tab-artist .epSets .lb{display:none}}
 #tab-artist #arPMgr{margin:0 0 14px;padding:12px;border-radius:12px}
 #tab-artist #arPMgr:not([open]){display:none}
 #tab-artist #arPMgr>summary{display:none}
@@ -3396,7 +3409,7 @@ button:not(:disabled):not([aria-expanded]):active,.tile:active,label.chk:active,
 #tab-artist .artabs button{flex:1 1 0;padding:0 6px;font-size:14px;height:44px}
 #tab-artist .artabs .arSort{flex:1 1 100%;margin-left:0;height:44px}}
 #arHead .card{margin-bottom:12px}
-@media (max-width:520px){#tab-artist .epSets .dash,#tab-artist .epSets .man{flex:1 1 calc(50% - 5px);justify-content:center;margin-left:0}}
+
 #tab-artist *{box-sizing:border-box}
 #tab-artist{max-width:960px;margin:0 auto;padding:0 0 clamp(8px,3vw,36px)}
 #tab-artist button,#tab-artist input,#tab-artist select{font-family:inherit}
@@ -3512,7 +3525,7 @@ button:not(:disabled):not([aria-expanded]):active,.tile:active,label.chk:active,
 #tab-artist .pick:last-child{grid-column:span 2;aspect-ratio:2.15}
 #tab-artist .pick:last-child img{object-position:50% 35%}
 #tab-artist .arGrid,#tab-artist .arIn{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#arHead .card #arExp{font-size:11px;padding:8px}
+#arHead .card #arExp{padding:0 12px}
 #arHead .card img{width:44px!important;height:44px!important}
 #arCount{font-size:11px}
 #tab-artist .arIn{padding:9px}
@@ -3526,7 +3539,7 @@ button:not(:disabled):not([aria-expanded]):active,.tile:active,label.chk:active,
 #tab-artist .arbar span{margin:0;font-size:11px}
 #tab-artist .artabs button{padding:0 8px}
 #tab-artist footer,#mode{font-size:12px}}
-@media(max-width:360px){#arHead .card #arExp{width:100%}
+@media(max-width:360px){
 #tab-artist .artabs button{font-size:12px;padding:0 4px}
 #tab-artist .toolbar{gap:4px}
 #tab-artist .brand .sci{width:34px;height:34px}
@@ -4306,6 +4319,51 @@ body.guest .top #guestBack .lgS{display:inline}
 #tab-profile .pfPal button{display:inline-flex;align-items:center;gap:8px;margin:0;padding:7px 13px 7px 8px;font-size:13px;font-weight:600;border:1px solid var(--bd);border-radius:999px;background:var(--bg);color:var(--tx);cursor:pointer}
 #tab-profile .pfPal button.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
 #tab-profile .pfPal i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(128,128,128,.5);flex:none}
+/* artist overview: export button and popup */
+#arHead .card #arExp{width:auto;height:40px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;font-size:13px;font-weight:700}
+#arExp svg,#arXP svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#arXP{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#arXP .xbox{width:100%;max-width:400px;max-height:100%;overflow-y:auto;box-sizing:border-box;margin:0;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--bd);box-shadow:0 18px 48px rgba(0,0,0,.45);color:var(--tx)}
+#arXP *{box-sizing:border-box}
+#arXP h3{margin:0;font-size:18px;line-height:1.25;text-transform:none;letter-spacing:0;color:var(--tx)}
+#arXP .xsub{margin:3px 0 0;font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+#arXP .xl{display:block;margin:16px 0 7px;font-size:12px;font-weight:600;color:var(--mut)}
+#arXP button{margin:0;width:auto;min-height:0;font-family:inherit;cursor:pointer}
+#arXP .xk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#arXP .xk button{height:44px;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:12px;font-size:13px;font-weight:600;background:transparent;border:1px solid var(--bd);color:var(--mut)}
+#arXP .xk button svg{width:14px;height:14px;display:none}
+#arXP .xk button[aria-pressed="true"]{color:var(--tx);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 20%,var(--card))}
+#arXP .xk button[aria-pressed="true"] svg{display:block}
+#arXP .xk button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:400px){#arXP .xk button{font-size:12px;gap:3px}#arXP .xk button svg{width:12px;height:12px}}
+#arXP select{width:100%;height:44px;margin:0;padding:0 34px 0 12px;font-size:14px;border-radius:12px;border:1px solid var(--bd);background-color:var(--bg);color:var(--tx);text-overflow:ellipsis}
+#arXP .xchk{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:13px;cursor:pointer}
+#arXP .xchk input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--ac)}
+#arXP .xn{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--mut)}
+#arXP .xf{display:flex;gap:8px;margin-top:18px}
+#arXP .xf button{height:46px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:700;background:transparent;border:1px solid var(--bd);color:var(--tx)}
+#arXP .xf #arXG{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ac);border-color:var(--ac);color:#fff}
+/* artist overview: search and saved artists in one row */
+#tab-artist .arTop{position:relative;gap:8px;margin:4px 0 14px}
+#tab-artist .arTop .epSets{position:static;flex:none;gap:8px;margin:0}
+#tab-artist .arTop .epPick{flex:none;margin-left:-8px}
+#tab-artist .arTop .epAct{margin:0;gap:8px}
+#tab-artist .arTop .arIdW input{border-radius:12px 0 0 12px;margin:0}
+#tab-artist .arTop .epSets .arPk{width:auto;gap:8px;padding:0 14px;border-radius:0 12px 12px 0}
+#tab-artist .arTop .arPk .setn{flex:none;text-transform:none;letter-spacing:0}
+#tab-artist .arTop .arPk .bm{display:none}
+#tab-artist #arGo[hidden]{display:none}
+@media (max-width:520px){#tab-artist .arTop .epSets .arPk{height:46px;padding:0 10px;gap:5px}#tab-artist .arTop .arPk .bm{display:block;transform:none}#tab-artist .arTop .arPk .setn,#tab-artist .arTop .arPk .setc{display:none}#tab-artist .arTop .epSets .dash,#tab-artist .arTop .epSets .man{height:46px}}
+/* artist overview: header, tabs and sort bar as one panel */
+#tab-artist #arHead:not(:empty){margin-top:10px;background:var(--card);border:1px solid var(--bd);border-bottom:0;border-radius:16px 16px 0 0}
+#tab-artist #arHead .card{margin:0!important;padding:14px 14px 10px;background:none!important;border:0!important;box-shadow:none!important}
+#tab-artist #arHead .artabs{display:flex;flex-wrap:nowrap;gap:0;margin:0;padding:0 14px;background:none;border:0;border-bottom:1px solid var(--bd);border-radius:0;box-shadow:none}
+#tab-artist #arHead .artabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;height:42px;margin:0 0 -1px;padding:0 4px;font-size:14px;background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;box-shadow:none!important;color:var(--mut)!important}
+#tab-artist #arHead .artabs button.on{color:var(--tx)!important;border-bottom-color:var(--ac)!important}
+#tab-artist #arHead .artabs button svg{width:17px;height:17px;flex:none;margin:0}
+#tab-artist #arHead .artabs button span{margin:0;white-space:nowrap}
+#tab-artist #arHead:not(:empty)+.arTools{margin:0 0 12px;padding:10px 14px 12px;background:var(--card);border:1px solid var(--bd);border-top:0;border-radius:0 0 16px 16px}
+@media (max-width:400px){#tab-artist #arHead .artabs{padding:0 6px}#tab-artist #arHead .artabs button{font-size:12px;gap:4px}#tab-artist #arHead .artabs button svg{width:14px;height:14px}}
 </style>
 </head><body><main>
 
@@ -4774,13 +4832,12 @@ body.guest .top #guestBack .lgS{display:inline}
 <div class="arTop"><form class="addrow arLoad" id="search">
 <label class="arIdW"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
 <input id="arId" type="search" maxlength="200" placeholder="Search artists by name" aria-label="Artist name" autocomplete="off" spellcheck="false" required></label>
-<button id="arGo">Search</button>
-</form></div>
+<button id="arGo" hidden>Search</button>
+</form><div class="epSets" id="arSets"><div class="epPick" id="arPick"><button type="button" id="arPickBtn" class="arPk" aria-haspopup="true" aria-expanded="false"><svg class="bm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="setn" id="arPickN">Saved</span><span class="setc" id="arPickC"></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div id="arMenu" hidden><input id="arQ" type="search" placeholder="Search artists..." aria-label="Search saved artists" autocomplete="off" maxlength="100"><div id="arPresets"></div></div></div><div class="epAct"><button type="button" id="arPNew" class="dash" aria-label="Add artist" title="Add artist"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="lb">Add Artist</span></button><button type="button" id="arPMan" class="man" aria-label="Manage artists" title="Manage artists"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lb">Manage</span></button></div></div></div>
 
 
 
 <div id="choices" hidden></div>
-<div class="epSets" id="arSets"><div id="arPresets"></div><button type="button" id="arPNew" class="dash"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add Artist</button><button type="button" id="arPMan" class="man"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Manage</button></div>
 <details id="arPMgr"><summary>Manage artists</summary>
 <input id="arPName" maxlength="60" placeholder="New name for the current artist button" autocomplete="off">
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="small" id="arPRen" type="button" style="margin:0">Rename current</button><button class="small" id="arPDel" type="button" style="margin:0">Remove current</button></div>
@@ -4789,7 +4846,6 @@ body.guest .top #guestBack .lgS{display:inline}
 <div id="arMsg" role="status" class="note"></div>
 
 <div id="arHead"></div>
-<div id="arNote" class="note"></div>
 <div class="arTools"><select id="arSort" class="arSort" title="Sort by" aria-label="Sort by" hidden><option value="album">By album</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">A to Z</option><option value="long">Longest</option><option value="short">Shortest</option><option value="artist">Artist (featured)</option></select>
 <button type="button" id="arHide" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 20 20 4"/></svg></button>
 <details id="arExBox"><summary title="Exclude words" aria-label="Exclude words"><span class="sci" style="--c:#f472b6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="7"/></svg></span><span class="dsum"><b>Exclude words</b></span><span class="exPrev" id="arExPrev"></span></summary>
@@ -4798,6 +4854,7 @@ body.guest .top #guestBack .lgS{display:inline}
 <div class="note">Saved only in this browser. A song whose title or album name contains an excluded word moves to the Excluded tab.</div>
 </details></div>
 
+<div id="arNote" class="note"></div>
 <div class="arGrid" id="arGrid"></div><div id="loader" hidden><button id="stop" class="small">Stop</button></div>
 <footer><button id="mode" type="button" hidden><span class="dot"></span><span id="modeLabel">Checking album lookup…</span><span class="onlyMe">Only you</span></button><span id="sourceLabel"></span></footer>
 <div class="utilities" id="arUtil" hidden>
@@ -5922,9 +5979,9 @@ async function epThumb(url){
   }catch(e){return""}
 }
 /* give each exported song's epic (in this set + format) its album art; epics that already have art are left alone */
-async function epArtAttach(songs,set,nl,msg){
+async function epArtAttach(songs,set,kind,msg){
   const idx=new Map();
-  allEpics.forEach(e=>{if(e.set_id===set.id&&!e.lyric&&!!e.numberless===nl&&!epArtOf(e))idx.set(e.name.toLowerCase(),e)});
+  allEpics.forEach(e=>{if(e.set_id===set.id&&eKind(e)===kind&&!epArtOf(e))idx.set(e.name.toLowerCase(),e)});
   const todo=[];
   for(const t of songs){
     const nm=String(t.name).slice(0,300).toLowerCase(),e=idx.get(nm);
@@ -5982,8 +6039,6 @@ const smLS=()=>{try{return JSON.parse(LS("tracker.setMode")||"{}")||{}}catch(e){
 const KINDS=["num","nl","ly"];
 const setKinds=id=>{const a=String(smLS()[id]||"").split(",").filter(k=>KINDS.includes(k));return a.length?KINDS.filter(k=>a.includes(k)):KINDS.slice()};
 function setKindsSave(id,a){const o=smLS();if(a.length>=KINDS.length)delete o[id];else o[id]=KINDS.filter(k=>a.includes(k)).join(",");LS("tracker.setMode",JSON.stringify(o))}
-/* the one kind the Artist Overview export must use for a set ("n" / "l"), or "" when the set takes either */
-const setLock=id=>{const k=setKinds(id),n=k.includes("num"),l=k.includes("nl");return n&&!l?"n":l&&!n?"l":""};
 function modeSync(){
   const ks=setKinds(curSet);
   [...$("setKinds").querySelectorAll("button[data-k]")].forEach(b=>b.setAttribute("aria-checked",String(ks.includes(b.dataset.k))));
@@ -10590,6 +10645,8 @@ async function resolveTrack(t,signal){
 function arBuild(full,id){
   const rx=arEx(),sm=new Map(),sf=new Map(),se=new Map(),st={ex:0,dup:0};
   const all=full.slice().sort((x,y)=>x.release_date.localeCompare(y.release_date));
+  /* main/feat hold one entry per title (counts, sorting, export); am/af keep every release complete for the By album view */
+  const am=new Map(),af=new Map(),inRel=new Set();
   for(const al of all)for(const t of al.tracks.items){
     if(!t.artists.some(x=>x.id===id))continue;
     const isMain=t.artists[0]&&t.artists[0].id===id;
@@ -10602,11 +10659,13 @@ function arBuild(full,id){
       }
     }
     const seen=isMain?sm:sf,k=arKey(t.name)+(isMain?"":"|"+arKey(t.artists[0]?t.artists[0].name:""));
+    const song={id:t.id,name:t.name,dur:Math.round((t.duration_ms||0)/1000),by:(t.artists[0]||{}).name||"",album:al.name,aid:al.id,at:al.album_type||"",ntr:al.total||al.tracks.items.length,date:al.release_date,year:al.release_date.slice(0,4),img:(al.images[1]||al.images[0]||{}).url||""};
+    if(!inRel.has(al.id+"|"+k+isMain)){inRel.add(al.id+"|"+k+isMain);(isMain?am:af).set(t.id,song)}
     if(seen.has(k)){st.dup++;continue}
-    seen.set(k,{id:t.id,name:t.name,dur:Math.round((t.duration_ms||0)/1000),by:(t.artists[0]||{}).name||"",album:al.name,aid:al.id,at:al.album_type||"",ntr:al.total||al.tracks.items.length,date:al.release_date,year:al.release_date.slice(0,4),img:(al.images[1]||al.images[0]||{}).url||""});
+    seen.set(k,song);
   }
   const byNew=(x,y)=>y.date.localeCompare(x.date);
-  return{main:[...sm.values()].sort(byNew),feat:[...sf.values()].sort(byNew),exl:[...se.values()].sort(byNew),ex:st.ex,dup:st.dup};
+  return{main:[...sm.values()].sort(byNew),feat:[...sf.values()].sort(byNew),exl:[...se.values()].sort(byNew),mainAll:[...am.values()].sort(byNew),featAll:[...af.values()].sort(byNew),ex:st.ex,dup:st.dup};
 }
 /* update the song grid in place: unchanged cards stay put (covers, videos and open albums are not reloaded) */
 function arSync(parent,next){
@@ -10628,7 +10687,8 @@ function arSync(parent,next){
 }
 function arRender(){
   const D=AR.d,tab=AR.tab,a=D.a,sk=AR.sort||LS("tracker.arSort")||"album";
-  const base=tab==="feat"?D.feat:tab==="exl"?D.exl:D.main;
+  const base=tab==="feat"?(sk==="album"?D.featAll:D.feat):tab==="exl"?D.exl:sk==="album"?D.mainAll:D.main;
+  const uniq=tab==="feat"?D.feat:tab==="exl"?D.exl:D.main;
   const cmp={new:(x,y)=>y.date.localeCompare(x.date),old:(x,y)=>x.date.localeCompare(y.date),
     name:(x,y)=>x.name.localeCompare(y.name,undefined,{sensitivity:"base"}),
     long:(x,y)=>y.dur-x.dur,short:(x,y)=>x.dur-y.dur,
@@ -10639,7 +10699,7 @@ function arRender(){
   const so=$("arSort");if(so)so.value=sk;
   $("arTabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
   const noun=tab==='exl'?'excluded song':tab==='feat'?'featured song':'song';
-  $("arCount").textContent=[list.length+' '+noun+(list.length===1?'':'s'),tab!=='exl'&&D.ex?D.ex+' excluded':'',D.dup?D.dup+' duplicate '+(D.dup===1?'title':'titles')+' merged':''].filter(Boolean).join(' · ');
+  $("arCount").textContent=[uniq.length+' '+noun+(uniq.length===1?'':'s'),tab!=='exl'&&D.ex?D.ex+' excluded':'',D.dup&&sk!=='album'?D.dup+' duplicate '+(D.dup===1?'title':'titles')+' merged':''].filter(Boolean).join(' · ');
   if(!AR.io){arVidReset();$("arGrid").replaceChildren()}
   if(AR.current&&!list.some(t=>t.id===AR.current.t.id)){AR.current.signalCtl.abort();AR.current=null}
   AR.byId={};list.forEach(t=>AR.byId[t.id]=t);
@@ -10652,7 +10712,7 @@ function arRender(){
     AR.open=AR.open||{};
     let h=`<div class="arbar"><button type="button" class="small" data-act="open">Expand all</button><button type="button" class="small" data-act="close">Collapse all</button></div>`;
     h+=gs.map(g=>{const t=g.t,ty=(t.at||(t.ntr>=7?"album":"single")).toUpperCase(),n=g.items.length,tot=t.ntr||n;
-      return `<details class="arAl" data-k="${esc(g.k)}"${AR.open[g.k]?" open":""}><summary><span class="alim">${t.img?`<img src="${esc(t.img)}" alt="" loading="lazy">`:""}</span><span class="alin"><strong>${esc(t.album)}</strong><span class="altype">${esc(ty)}</span><span class="alrow"><span>Released</span><b>${esc(fd(t.date))}</b></span><span class="alrow"><span>Tracks</span><b>${tot}${n!==tot?` &middot; ${n} shown`:""}</b></span></span><span class="alchev"></span></summary><div class="arIn"><div class="alact"><button type="button" data-alb="cv">Get canvases</button><button type="button" data-alb="art">Album cover</button></div>${g.items.map(card).join("")}</div></details>`}).join("");
+      return `<details class="arAl" data-k="${esc(g.k)}"${AR.open[g.k]?" open":""}><summary><span class="alim">${t.img?`<img src="${esc(t.img)}" alt="" loading="lazy">`:""}</span><span class="alin"><strong>${esc(t.album)}</strong><span class="altype">${esc(ty)}</span><span class="alrow"><span>Released</span><b>${esc(fd(t.date))}</b></span><span class="alrow"><span>Tracks</span><b>${tot}${n!==tot?` &middot; ${n} shown`:""}</b></span></span><span class="alchev"></span></summary><div class="arIn"><div class="alact"><button type="button" data-alb="cv">Load canvases</button><button type="button" data-alb="art">Open album cover</button></div>${g.items.map(card).join("")}</div></details>`}).join("");
     out.innerHTML=h}
   else out.innerHTML=list.map(card).join("");
   if(!AR.io)AR.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.target.isConnected&&options.auto)arQueue(e.target)}),{rootMargin:"60px"});
@@ -10832,14 +10892,25 @@ function arFull(url,save){
 
 function arPreRender(){
   const el=$("arPresets");if(!el)return;
-  const cur=AR.d&&AR.d.id;
-  el.innerHTML=arPL.map((p,i)=>`<button type="button" data-i="${i}" class="${p.aid===cur?"on":""}" title="Load ${esc(p.name)}"><span class="setn">${esc(p.name)}</span></button>`).join("");
+  const cur=AR.d&&AR.d.id,q=($("arQ").value||"").trim().toLowerCase(),sel=arPL.find(p=>p.aid===cur);
+  $("arQ").hidden=arPL.length<=8;
+  el.innerHTML=arPL.map((p,i)=>!q||p.name.toLowerCase().includes(q)?`<button type="button" data-i="${i}" class="${p.aid===cur?"on":""}" title="Load ${esc(p.name)}"><span class="setn">${esc(p.name)}</span></button>`:"").join("")||`<div class="empty">${arPL.length?"No matches.":"Load an artist, then press Add Artist to save it here."}</div>`;
+  $("arPickBtn").title=sel?"Saved artists (loaded: "+sel.name+")":"Saved artists";$("arPickBtn").setAttribute("aria-label","Saved artists");
+  $("arPickC").textContent=arPL.length||"";
 }
+function arMenuOpen(o){
+  $("arMenu").hidden=!o;$("arPickBtn").setAttribute("aria-expanded",o);
+  if(o){$("arQ").value="";arPreRender();if(!$("arQ").hidden)$("arQ").focus()}
+}
+$("arPickBtn").onclick=()=>arMenuOpen($("arMenu").hidden);
+$("arQ").addEventListener("input",arPreRender);
+document.addEventListener("click",ev=>{if(!$("arMenu").hidden&&!ev.target.closest("#arPick"))arMenuOpen(false)});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("arMenu").hidden){arMenuOpen(false);$("arPickBtn").focus()}});
 const arPCur=()=>{const id=AR.d&&AR.d.id;return arPL.findIndex(x=>x.aid===id)};
 const arExPrev=()=>{const v=($("arEx").value||"").trim();$("arExPrev").textContent=v?v:"none"};
 
 function makeHeader(a){
-    $("arHead").innerHTML=`<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">${a.images&&a.images[0]?`<img src="${esc(a.images[a.images.length>1?1:0].url)}" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover">`:""}<div style="min-width:0;flex:1"><strong>${esc(a.name)}</strong><div class="note" id="arCount" style="margin:2px 0 0"></div></div><button type="button" class="small" id="arExp" style="margin:0 0 0 auto;flex:none" title="Add every song to Epic Tracker as numbered or numberless">Export to Epic Tracker</button></div><div class="artabs" id="arTabs"><button type="button" data-t="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Songs</span></button><button type="button" data-t="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>Featured on</span></button><button type="button" data-t="exl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg><span>Excluded</span></button></div>`;
+    $("arHead").innerHTML=`<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">${a.images&&a.images[0]?`<img src="${esc(a.images[a.images.length>1?1:0].url)}" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover">`:""}<div style="min-width:0;flex:1"><strong>${esc(a.name)}</strong><div class="note" id="arCount" style="margin:2px 0 0"></div></div><button type="button" class="small" id="arExp" style="margin:0 0 0 auto;flex:none" title="Export to Epic Tracker" aria-label="Export to Epic Tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Export</span></button></div><div class="artabs" id="arTabs"><button type="button" data-t="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Songs</span></button><button type="button" data-t="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>Featured on</span></button><button type="button" data-t="exl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg><span>Excluded</span></button></div>`;
     $("arExp").onclick=arExport;
     $("arSort").hidden=false;
     $("arSort").onchange=e=>{AR.sort=e.target.value;LS("tracker.arSort",AR.sort);const i=arPCur();if(i>=0&&arPL[i].sort!==AR.sort){arPL[i].sort=AR.sort;arPreSave()}arRender()};
@@ -11245,7 +11316,7 @@ window.loadArPresets=async function(){
 };
 $('arPresets').onclick=e=>{
  const p=arPL[e.target.closest('[data-i]')?.dataset.i];
- if(p)openArtist(p.artist);
+ if(p){arMenuOpen(false);openArtist(p.artist)}
 };
 $('arPNew').onclick=()=>{
  const d=AR.d;if(!d||input.value.trim()!==d.a.name){message('Select an artist from search results first.');input.focus();return}
@@ -11272,35 +11343,41 @@ $('arExSave').onclick=()=>{
  LS('tracker.arEx',$('arEx').value);arExPrev();message('Excluded words saved.');
  if(AR.d){report();rebuild()}
 };
-/* export: every song in the Songs list (plus, if you tick the box, the songs left out by excluded words) becomes an epic (numbered or numberless) in a new set, or in an earlier set for this artist */
+/* export: every song in the Songs list (plus, if you tick the box, the songs left out by excluded words) becomes an entry of each chosen type (numbered, numberless, lyric) in a new collection, or an earlier one for this artist */
 const arLastGet=id=>{try{return (JSON.parse(LS("tracker.arLastExp")||"{}"))[id]||null}catch(e){return null}};
 const arLastSet=(id,v)=>{try{const m=JSON.parse(LS("tracker.arLastExp")||"{}");m[id]=v;LS("tracker.arLastExp",JSON.stringify(m))}catch(e){}};
 function arExpAsk(count,sg){
   return new Promise(res=>{
-    let fmt=sg.fmt;
-    const ov=document.createElement("div");
-    ov.style.cssText="position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px";
-    const opts=`<option value="new">New set \u201c${esc(sg.newName)}\u201d</option>`+sg.matches.map(x=>`<option value="${x.id}">Add to \u201c${esc(x.name)}\u201d</option>`).join("");
-    ov.innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-label="Export to Epic Tracker" style="width:100%;max-width:380px"><strong id="arXT">Export ${count} songs to Epic Tracker</strong><div class="lbl" style="margin-top:12px">Format</div><div class="seg" id="arXF" style="margin:0 0 12px"><button type="button" data-f="n">Numbered</button><button type="button" data-f="l">Numberless</button></div>${sg.exCount?`<label class="chk" style="margin:12px 0 0"><input type="checkbox" id="arXI"${sg.inc?" checked":""}> Also include ${sg.exCount} song${sg.exCount===1?"":"s"} left out by your excluded words</label>`:""}<div class="lbl" style="margin-top:12px">Destination</div><select id="arXD" style="width:100%;box-sizing:border-box;font-size:15px;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)">${opts}</select><div class="note" id="arXN" style="margin-bottom:12px"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="small" id="arXC">Cancel</button><button type="button" class="small" id="arXG">Export</button></div></div>`;
+    let want=sg.kinds.slice(),sel=[];
+    const NM={num:"Numbered",nl:"Numberless",ly:"Lyrics"},tick='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+    const ov=document.createElement("div");ov.id="arXP";
+    const opts=`<option value="new">New collection \u201c${esc(sg.newName)}\u201d</option>`+sg.matches.map(x=>`<option value="${x.id}">Add to \u201c${esc(x.name)}\u201d</option>`).join("");
+    ov.innerHTML=`<div class="xbox" role="dialog" aria-modal="true" aria-labelledby="arXT"><h3 id="arXT">Export to Epic Tracker</h3><p class="xsub" id="arXS"></p>
+<span class="xl">Types</span><div class="xk" id="arXF">${KINDS.map(k=>`<button type="button" data-k="${k}">${tick}${NM[k]}</button>`).join("")}</div>
+<label class="xl" for="arXD">Collection</label><select id="arXD">${opts}</select><p class="xn" id="arXN"></p>
+${sg.exCount?`<label class="xchk"><input type="checkbox" id="arXI"${sg.inc?" checked":""}>Include ${sg.exCount} song${sg.exCount===1?"":"s"} hidden by excluded words</label>`:""}
+<div class="xf"><button type="button" id="arXC">Cancel</button><button type="button" id="arXG"></button></div></div>`;
     document.body.appendChild(ov);
-    const dd=ov.querySelector("#arXD"),nt=ov.querySelector("#arXN"),inc=ov.querySelector("#arXI"),tt=ov.querySelector("#arXT");
-    const upd=()=>{tt.textContent="Export "+(count+(inc&&inc.checked?sg.exCount:0))+" songs to Epic Tracker"};if(inc){inc.onchange=upd;upd()}
+    const q=x=>ov.querySelector(x),dd=q("#arXD"),inc=q("#arXI"),go=q("#arXG");
     dd.value=sg.dest;if(dd.value!==sg.dest)dd.value="new";
     const sync=()=>{
-      const lock=dd.value==="new"?"":setLock(dd.value);
-      if(lock)fmt=lock;
-      ov.querySelectorAll("#arXF button").forEach(b=>{b.classList.toggle("on",b.dataset.f===fmt);b.disabled=!!lock&&b.dataset.f!==lock;b.style.opacity=b.disabled?".4":""});
-      nt.textContent=dd.value==="new"?"Creates a new set.":(lock?"That set only collects "+(lock==="n"?"numbered":"numberless")+" epics. ":"")+"Songs already in that set in this format are skipped, so it is safe to export again.";
+      const ok=dd.value==="new"?KINDS:setKinds(dd.value);
+      sel=ok.filter(k=>want.includes(k));if(!sel.length)sel=[ok[0]];
+      ov.querySelectorAll("#arXF button").forEach(b=>{b.disabled=!ok.includes(b.dataset.k);b.setAttribute("aria-pressed",sel.includes(b.dataset.k))});
+      const n=count+(inc&&inc.checked?sg.exCount:0);
+      q("#arXS").textContent=sg.artist+" \u00b7 "+n+" song"+(n===1?"":"s");
+      go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Export '+n+" song"+(n===1?"":"s")+(sel.length>1?" \u00d7 "+sel.length:"");
+      q("#arXN").textContent=dd.value==="new"?"":(ok.length<KINDS.length?"Greyed out types are turned off for this collection. ":"")+"Songs already in it are skipped.";
     };
     const done=v=>{document.removeEventListener("keydown",kd);ov.remove();res(v)};
     const kd=e=>{if(e.key==="Escape")done(null)};
     document.addEventListener("keydown",kd);
-    ov.querySelector("#arXF").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;fmt=b.dataset.f;sync()};
-    dd.onchange=sync;
-    ov.querySelector("#arXC").onclick=()=>done(null);
-    ov.querySelector("#arXG").onclick=()=>done({nl:fmt==="l",dest:dd.value,inc:!!(inc&&inc.checked)});
+    q("#arXF").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const k=b.dataset.k,next=sel.includes(k)?sel.filter(x=>x!==k):sel.concat(k);if(next.length){want=next;sync()}};
+    dd.onchange=sync;if(inc)inc.onchange=sync;
+    q("#arXC").onclick=()=>done(null);
+    go.onclick=()=>done({kinds:sel,dest:dd.value,inc:!!(inc&&inc.checked)});
     ov.addEventListener("click",e=>{if(e.target===ov)done(null)});
-    sync();
+    sync();go.focus();
   });
 }
 async function arExport(){
@@ -11315,50 +11392,54 @@ async function arExport(){
   if(sets.some(x=>x.name.toLowerCase()===bl)){let i=2;while(sets.some(x=>x.name.toLowerCase()===(base+" ("+i+")").toLowerCase()))i++;name=base+" ("+i+")"}
   const matches=sets.filter(x=>{const n=x.name.toLowerCase();return n===bl||(n.startsWith(bl)&&/^ \(\d+\)$/.test(n.slice(bl.length)))}).sort((p,q)=>p.position-q.position);
   const last=arLastGet(D.id),lm=last&&matches.find(x=>x.id===last.setId);
-  const pick=await arExpAsk(songs0.length,{exCount:exNew.length,inc:LS("tracker.arExInc")==="1",matches,newName:name,fmt:lm?(setLock(lm.id)||(last.fmt==="n"?"l":"n")):"n",dest:lm?String(lm.id):"new"});
+  const pick=await arExpAsk(songs0.length,{exCount:exNew.length,inc:LS("tracker.arExInc")==="1",matches,newName:name,artist:base,kinds:lm?(last.kinds||[last.fmt==="l"?"num":"nl"]):["num"],dest:lm?String(lm.id):"new"});
   if(!pick)return;
   if(exNew.length)LS("tracker.arExInc",pick.inc?"1":"0");
   const songs=pick.inc?songs0.concat(exNew):songs0;
   if(!songs.length){msg.textContent="There are no songs to export yet.";return}
-  const nl=pick.nl;
+  const kinds=pick.kinds,NM={num:"numbered",nl:"numberless",ly:"lyric"};
   AR.exporting=1;if(btn)btn.disabled=true;
   try{
-    let set,label,list=songs;
+    let set,label;
     if(pick.dest==="new"){
-      msg.textContent="Creating set...";
+      msg.textContent="Creating collection...";
       const pos=sets.reduce((m,x)=>Math.max(m,x.position),-1)+1;
       const sr=await track(sb.from("epic_sets").insert({name,position:pos}).select("*").single());
-      if(!sr||!sr.data){msg.textContent="Export failed: could not create the set.";return}
-      set=sr.data;label=name;
+      if(!sr||!sr.data){msg.textContent="Export failed: could not create the collection.";return}
+      set=sr.data;label=name;sets.push(set);setKindsSave(set.id,kinds);
     }else{
       set=sets.find(x=>String(x.id)===pick.dest);
-      if(!set){msg.textContent="Export failed: that set no longer exists.";return}
+      if(!set){msg.textContent="Export failed: that collection no longer exists.";return}
       label=set.name;
-      const have=new Set(allEpics.filter(e=>e.set_id===set.id&&!e.lyric&&!!e.numberless===nl).map(e=>e.name.toLowerCase()));
-      list=songs.filter(t=>!have.has(String(t.name).slice(0,300).toLowerCase()));
-      if(!list.length){const an=await epArtAttach(songs,set,nl,msg);msg.textContent="Every song is already in \u201c"+label+"\u201d as "+(nl?"numberless":"numbered")+". Nothing to add."+(an>0?" Saved album art for "+an+" of them.":an<0?" Album art could not be saved (browser storage is full).":"");if(an>0&&set.id===curSet&&typeof renderEpics==="function")renderEpics();return}
     }
-    const made=[],kind=nl?"numberless":"numbered";
-    for(let i=0;i<list.length;i+=200){
-      const part=list.slice(i,i+200);
-      msg.textContent="Adding songs... "+Math.min(i+200,list.length)+" of "+list.length;
-      const mk=useNL=>part.map(t=>({name:String(t.name).slice(0,300),set_id:set.id,...(useNL?{numberless:true}:{})}));
-      let er=await track(sb.from("epics").insert(mk(nl&&numDB)).select("id,name"));
-      if((!er||!er.data)&&nl&&numDB){numDB=false;er=await track(sb.from("epics").insert(mk(false)).select("id,name"))}
-      if(!er||!er.data){msg.textContent="Export stopped after "+made.length+" songs. The set \u201c"+label+"\u201d has those.";break}
-      await track(sb.from("epic_slots").insert(er.data.map(r=>({epic_id:r.id,slot:1,holder:""}))));
-      er.data.forEach(r=>{const ne={id:r.id,set_id:set.id,name:r.name,rarity:null,numberless:nl,holders:[""]};if(nl&&!numDB)nlSave(ne);made.push(ne)});
+    const counts=[];let added=0,skipped=0,failed=false;
+    for(const kind of kinds){
+      const have=new Set(allEpics.filter(e=>e.set_id===set.id&&eKind(e)===kind).map(e=>e.name.toLowerCase()));
+      const list=songs.filter(t=>!have.has(String(t.name).slice(0,300).toLowerCase()));
+      skipped+=songs.length-list.length;
+      let n=0;
+      for(let i=0;i<list.length;i+=200){
+        const part=list.slice(i,i+200);
+        msg.textContent="Adding "+NM[kind]+" songs... "+Math.min(i+200,list.length)+" of "+list.length;
+        const mk=()=>part.map(t=>({name:String(t.name).slice(0,300),set_id:set.id,...(kind==="nl"&&numDB?{numberless:true}:{}),...(kind==="ly"&&lyDB?{lyric:true}:{})}));
+        const ins=()=>track(sb.from("epics").insert(mk()).select("id,name"));
+        let er=await ins();
+        if((!er||!er.data)&&kind==="nl"&&numDB){numDB=false;er=await ins()}
+        if((!er||!er.data)&&kind==="ly"&&lyDB){lyDB=false;er=await ins()}
+        if(!er||!er.data){failed=true;break}
+        await track(sb.from("epic_slots").insert(er.data.map(r=>({epic_id:r.id,slot:1,holder:""}))));
+        er.data.forEach(r=>{const ne={id:r.id,set_id:set.id,name:r.name,rarity:null,numberless:kind==="nl",lyric:kind==="ly",holders:[""]};if(kind==="nl"&&!numDB)nlSave(ne);if(kind==="ly"&&!lyDB)lySave(ne);allEpics.push(ne);n++});
+      }
+      added+=n;if(n)counts.push(n+" "+NM[kind]);
+      if(failed)break;
     }
-    if(!sets.some(x=>x.id===set.id))sets.push(set);
-    allEpics.push(...made);
-    const artN=await epArtAttach(songs,set,nl,msg);
-    if(made.length)arLastSet(D.id,{setId:set.id,fmt:nl?"l":"n"});
-    if(set.id===curSet){if(typeof applySet==="function")applySet();if(typeof renderEpics==="function")renderEpics();if(typeof renderMeta==="function")renderMeta()}
-    if(typeof renderSets==="function")renderSets();
-    if(made.length===list.length){
-      const sk=songs.length-list.length;
-      msg.textContent="Exported "+made.length+" "+kind+" songs to "+(pick.dest==="new"?"a new Epic Tracker set ":"the Epic Tracker set ")+"\u201c"+label+"\u201d."+(sk?" Skipped "+sk+" already there.":"")+(artN>0?" Saved album art for "+artN+" epics.":artN<0?" Album art could not be saved (browser storage is full).":"");
-    }
+    let artN=0;
+    for(const kind of kinds){const a=await epArtAttach(songs,set,kind,msg);if(a<0){artN=-1;break}artN+=a}
+    if(added)arLastSet(D.id,{setId:set.id,kinds});
+    if(set.id===curSet){applySet();renderEpics();renderMeta()}
+    renderSets();
+    const where="\u201c"+label+"\u201d";
+    msg.textContent=(failed?"Export stopped early. Added "+(counts.join(", ")||"nothing")+" to "+where+".":added?"Added "+counts.join(", ")+" to "+where+".":"Everything is already in "+where+". Nothing to add.")+(skipped?" Skipped "+skipped+" already there.":"")+(artN>0?" Saved album art for "+artN+".":artN<0?" Album art could not be saved (browser storage is full).":"");
   }finally{AR.exporting=0;if($("arExp"))$("arExp").disabled=false}
 }
 $('settings').onclick=()=>{const panel=$('arSetup');panel.hidden=!panel.hidden;$('settings').setAttribute('aria-expanded',!panel.hidden);if(!panel.hidden)panel.scrollIntoView({behavior:'smooth',block:'nearest'})};
