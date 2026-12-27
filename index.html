@@ -4365,6 +4365,72 @@ body.guest .top #guestBack .lgS{display:inline}
 #tab-artist #arHead:not(:empty)+.arTools{margin:0 0 12px;padding:10px 14px 12px;background:var(--card);border:1px solid var(--bd);border-top:0;border-radius:0 0 16px 16px}
 @media (max-width:400px){#tab-artist #arHead .artabs{padding:0 6px}#tab-artist #arHead .artabs button{font-size:12px;gap:4px}#tab-artist #arHead .artabs button svg{width:14px;height:14px}}
 </style>
+<style>
+/* one stat box style for Epic, Market and Shiny, matching the other tabs */
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i l" "i v" "i b" "i s";column-gap:14px;align-items:center;align-content:center;text-align:left;padding:16px 18px;min-height:0;border-radius:14px}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .sct{display:contents}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .sci{--c:inherit;display:grid;grid-area:i;width:52px;height:52px;border-radius:14px}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .sci svg{width:28px;height:28px}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .scl{grid-area:l;font-size:14px;font-weight:500;color:var(--tx)}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .scv{grid-area:v;margin-top:2px;font-size:clamp(24px,3vw,32px);line-height:1.15;color:var(--tx);white-space:nowrap}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .scv.pos{color:var(--pos)}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .scv.neg{color:var(--neg)}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .scs{grid-area:s;margin-top:2px;font-size:12px}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc.epComp .scv{color:var(--tx)}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc.epComp .epbar{grid-area:b;margin:8px 0 0}
+#tab-shiny #outputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){#tab-shiny #outputs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:700px){
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs){gap:6px}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc{grid-template-areas:"i l" "v v" "b b" "s s";column-gap:6px;align-content:start;padding:8px 9px;border-radius:12px}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .sci{width:22px;height:22px;border-radius:7px}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .sci svg{width:13px;height:13px}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .scl{font-size:10.5px;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .scv{margin-top:4px;font-size:clamp(15px,4.5vw,24px);line-height:1.1}
+:is(#tab-epic,#tab-buys,#tab-shiny) :is(#epTop,#mkSum,#outputs) .sc.sc.sc .scs{margin-top:3px;font-size:9.5px;line-height:1.2}
+:is(#tab-pass,#tab-misc) :is(#passTop,#msTop) .gc.gc.gc .sci{width:22px;height:22px;border-radius:7px}
+:is(#tab-pass,#tab-misc) :is(#passTop,#msTop) .gc.gc.gc .sci svg{width:13px;height:13px}
+}
+</style>
+<style>:is(#gpHist,#buyList,#soldList) .pill .gpSeal{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin:-4px -6px -4px 6px;vertical-align:middle;border-radius:50%;background:rgba(20,12,28,.75);box-shadow:0 0 0 1px rgba(255,255,255,.35);font-size:13px;line-height:1;text-shadow:none}</style>
+<style>:is(#gpHist,#buyList,#soldList) .pill .gpMk{width:26px;height:26px;margin:-6px -6px -6px 6px;vertical-align:middle;flex:none;overflow:visible;filter:drop-shadow(0 0 3px rgba(255,255,255,.7))}:is(#gpHist,#buyList,#soldList) .pill .gpMk polygon{fill:#46464a;stroke:#fff;stroke-width:3}:is(#gpHist,#buyList,#soldList) .pill .gpMk text{fill:#fff;stroke:none;font-size:44px;font-weight:900;text-shadow:none}</style>
+<style>/* Completion fits the same height as the other boxes: bar and count no longer add rows */
+html #tab-epic #epTop.three .sc.sc.sc.epComp{position:relative;grid-template-areas:"i l" "i v"}
+html #tab-epic #epTop.three .sc.sc.sc.epComp .epbar{position:absolute;grid-area:auto;left:18px;right:18px;bottom:6px;margin:0;height:5px}
+html #tab-epic #epTop.three .sc.sc.sc.epComp .scs{position:absolute;grid-area:auto;right:10px;top:6px;margin:0;font-size:11px;line-height:1.2;white-space:nowrap}
+@media (max-width:700px){
+html #tab-epic #epTop.three .sc.sc.sc.epComp{grid-template-areas:"i l" "v v"}
+html #tab-epic #epTop.three .sc.sc.sc.epComp .scv{font-size:clamp(15px,4.4vw,22px)!important}
+html #tab-epic #epTop.three .sc.sc.sc.epComp .epbar{left:9px;right:9px;bottom:3px;height:3px}
+html #tab-epic #epTop.three .sc.sc.sc.epComp .scs{top:auto;bottom:10px;right:6px;font-size:8.5px}
+html #tab-epic #epTop.three .sc.sc.sc.epComp .epW{display:none}
+html #tab-epic #epTop.three .sc.sc.sc.epComp .sct,html #tab-epic #epTop.three .sc.sc.sc.epComp .scl{font-size:9.5px;letter-spacing:-.2px;white-space:nowrap;overflow-wrap:normal}
+@media (max-width:520px){html #tab-epic #epTop.three .sc.sc.sc{min-height:65px}html #tab-epic #epTop.three .sc.sc.sc .scv{line-height:19px}}
+}</style>
+<style>/* compact gempic + quest pull forms */
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm):not([hidden]){display:flex;flex-direction:column;gap:12px;padding:16px}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm)>*{margin:0}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpTitle{font-size:17px}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) :is(#gpFSet,#qtFSet){display:none!important}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpRow{display:grid;gap:8px}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpTwo{grid-template-columns:repeat(2,minmax(0,1fr))}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpNums{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpNums [hidden]{display:none}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpNums label{margin:0 0 4px;font-size:12px}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) input{height:40px;margin:0}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpLine{display:flex;align-items:center;gap:10px}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpLine[hidden]{display:none}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpLine>span{width:56px;flex:none;font-size:12px;color:var(--mut)}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpLine .seg{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;background:none;border:0}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpLine .seg button{flex:none;width:auto;min-height:0;height:auto;margin:0;padding:3px;border:2px solid transparent!important;border-radius:999px;background:none!important;box-shadow:none!important;opacity:.5}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpLine .seg button.on{opacity:1;border-color:var(--ac)!important}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpLine .pill{margin:0}
+html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .qfa .gb{min-height:42px;height:42px}
+@media (max-width:520px){html :is(#tab-gempic,#tab-quest) :is(#gpForm,#qtForm) .gpTwo{grid-template-columns:minmax(0,1fr)}}
+html #tab-quest #qtForm :is(#qtEpBox,#qtNumBox)[hidden],html #tab-quest #qtForm.nbless #qtEpBox{display:none}
+html #tab-quest #qtForm.qtEd .qtHint{display:none}
+html #tab-quest #qtForm #qtFNb button{padding:4px 10px;font-size:12px;font-weight:600;color:var(--mut);border-color:var(--bd)!important;opacity:1}
+html #tab-quest #qtForm #qtFNb button.on{color:inherit;border-color:var(--ac)!important}</style>
 </head><body><main>
 
 <div id="login" class="card" hidden>
@@ -4395,6 +4461,7 @@ body.guest .top #guestBack .lgS{display:inline}
 
 <div id="tab-shiny">
 
+<div class="note" id="days" hidden></div>
 <div id="outputs"></div>
 
 <section class="card shSec">
@@ -4403,22 +4470,59 @@ body.guest .top #guestBack .lgS{display:inline}
 <div class="shBot"><label class="shGlob" for="shStep"><span>Change by</span><input id="shStep" type="number" min="1" step="1" inputmode="numeric" aria-label="Amount to add or subtract"></label><button type="button" id="shLive" class="shLive"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1"/></svg><span id="shLiveT">Live counter (PiP)</span></button></div>
 </section>
 
-<details id="resBox" style="--c:#60a5fa"><summary><span class="sci"><svg viewBox="0 0 24 24"><path d="M5 21V11M12 21V4M19 21v-7"/></svg></span><span class="dsum"><b>Results Breakdown</b></span></summary>
+<details id="resBox" style="--c:#60a5fa"><summary><span class="sci"><svg viewBox="0 0 24 24"><path d="M5 21V11M12 21V4M19 21v-7"/></svg></span><span class="dsum"><b>Results Breakdown</b><small>Sales, cost and where the money came from</small></span></summary>
 <div class="grid" id="invOut"></div>
 </details>
-<details id="more" style="--c:#fb923c"><summary><span class="sci"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><span class="dsum"><b>Inventory &amp; Totals</b></span></summary>
+<details id="more" style="--c:#fb923c"><summary><span class="sci"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span><span class="dsum"><b>Purchases</b><small>Shinies bought, cost and start date</small></span><span class="shKey" id="shKBuy"></span></summary>
 <div class="grid" id="inv"></div>
 </details>
-<details id="priceBox" style="--c:#f5b83d"><summary><span class="sci"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="dsum"><b>Prices</b></span></summary>
+<details id="priceBox" style="--c:#f5b83d"><summary><span class="sci"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="dsum"><b>Prices</b><small>What each sale is worth</small></span></summary>
 <div class="grid" id="prices"></div>
 </details>
 <section class="card gsec actBox" id="shActBox">
 <div class="gh"><span class="sci" style="--c:#3b82f6"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="gt"><b id="histTitle">Last 2 Days</b><span>Older entries drop off automatically</span></div><div class="gx"><button type="button" class="gb sm" id="clearLog" aria-label="Clear the history"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button><button type="button" class="gb sm sq actTg" aria-expanded="true" aria-label="Collapse last 2 days"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button></div></div>
 <div class="actBody"><div id="shAct"></div></div>
 </section>
-<div class="note" id="days"></div>
 
 </div>
+<style>
+#tab-shiny>details>summary::before{display:none}
+#tab-shiny>details>summary .dsum{flex:1}
+#tab-shiny .dsum small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:2px}
+#tab-shiny .shKey{font-size:13px;font-weight:700;white-space:nowrap}
+#tab-shiny>details>summary::after{margin-left:4px}
+#tab-shiny #shActBox{margin-top:10px}
+#tab-shiny #invOut.grid{display:block}
+#tab-shiny .shFlow{display:flex;align-items:center;gap:6px}
+#tab-shiny .shFlow i{font-style:normal;color:var(--mut)}
+#tab-shiny .shEq{flex:1;min-width:0;padding:10px 4px;border:1px solid var(--bd);border-radius:12px;text-align:center}
+#tab-shiny .shEq span{display:block;font-size:12px;color:var(--mut)}
+#tab-shiny .shEq b{font-size:clamp(14px,4vw,22px)}
+#tab-shiny .shBar{display:flex;height:12px;margin:12px 0 8px;border-radius:6px;overflow:hidden;background:var(--bd)}
+#tab-shiny .shLeg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+#tab-shiny .shLeg span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:3px;background:var(--c)}
+#tab-shiny #inv.grid{grid-template-columns:1fr;gap:0;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--bg)}
+#tab-shiny #inv>.card{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;column-gap:10px;margin:0;padding:11px 12px;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:left}
+#tab-shiny #inv>.card+.card{border-top:1px solid var(--bd)}
+#tab-shiny #inv .shh{display:contents}
+#tab-shiny #inv .sci{--c:#fb923c;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
+#tab-shiny #inv .sci svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tab-shiny #inv label{margin:0;font-size:14px;font-weight:600;text-align:left;color:var(--tx)}
+#tab-shiny #inv>.card>input{width:140px;height:40px;box-sizing:border-box;margin:0;padding:0 10px;border-radius:10px;font-size:16px;font-weight:600;text-align:right}
+#tab-shiny #inv>.card>input[type=date]{width:152px;padding:0 6px;font-size:14px}
+#tab-shiny #inv .shr{display:flex;flex-wrap:nowrap;gap:0;margin:0;width:140px;height:40px;box-sizing:border-box;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--card)}
+#tab-shiny #inv .shr input{order:2;flex:1;width:0;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;text-align:center;font-size:17px}
+#tab-shiny #inv .shr button{order:1;flex:none;width:38px;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--tx);font-size:20px}
+#tab-shiny #inv .shr button.shp{order:3;background:color-mix(in srgb,#fb923c 22%,transparent);color:#fb923c}
+#tab-shiny #prices.grid{grid-template-columns:1fr;gap:8px}
+#tab-shiny #prices .card{--c:#60a5fa;display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;column-gap:10px;padding:10px 12px;border-left:4px solid var(--c)}
+#tab-shiny #prices .card:has(#commonPrice){--c:#3ddc5a}
+#tab-shiny #prices .card:has(#uncommonPrice){--c:#8b3cf0}
+#tab-shiny #prices .card:has(#rarePrice){--c:#f08a2c}
+#tab-shiny #prices label{grid-column:1;grid-row:1;margin:0;text-align:left;font-size:14px;font-weight:600}
+#tab-shiny #prices input{grid-column:2;grid-row:1/span 2;width:100%;box-sizing:border-box;margin:0;padding:8px;font-size:18px;text-align:right}
+#tab-shiny #prices .shSub{grid-column:1;grid-row:2;font-size:12.5px;color:var(--mut)}
+</style>
 <div id="tab-epic" hidden>
 <div class="epSets"><div class="epPick"><button type="button" id="setPick" class="pick" aria-haspopup="true" aria-expanded="false"><span class="setn" id="setPickN"></span><span class="setc" id="setPickC"></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div id="setMenu" hidden><input id="setQ" type="search" placeholder="Search collections..." autocomplete="off" maxlength="100"><div id="setBar"></div></div></div><div class="epAct"><button type="button" id="setNew" class="dash" aria-label="Add collection" title="Add collection"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="lb">Add Collection</span></button><button type="button" id="setManage" class="man" aria-label="Manage collections" title="Manage collections"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lb">Manage</span></button></div></div>
 <details id="setMgr"><summary>Manage sets</summary>
@@ -4483,18 +4587,15 @@ body.guest .top #guestBack .lgS{display:inline}
 </div>
 </section>
 <section class="card gsec" id="gpForm" hidden>
-<div class="gh"><span class="sci" style="--c:#c084fc"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l-2 6 5 12M15 3l2 6-5 12"/></svg></span><div class="gt"><b id="gpFormTitle">Log your gempic</b><span>Record what you got and how many rolls and gems it took.</span></div></div>
-<div class="note" id="gpFSet" hidden style="margin:0 0 10px"></div>
-<label for="gpArtist">What you got</label><input id="gpArtist" maxlength="120" type="text" placeholder="Artist name" autocomplete="off" style="margin-bottom:8px"><input id="gpSong" maxlength="120" type="text" placeholder="Song name" autocomplete="off">
-<div class="lbl" style="margin:8px 0 0">Type</div>
-<div class="seg" id="gpFTyp"><button type="button" data-t="e"><span class="pill r r-epic">Epic</span></button><button type="button" data-t="l"><span class="pill r r-lyrics">Lyric</span></button></div>
-<div id="gpEpBox" hidden>
-<div id="gpNumBox"><label for="gpFNum">Epic #</label><input id="gpFNum" type="number" min="0" step="1" inputmode="numeric" placeholder="Epic number"></div>
-</div>
-<div class="lbl" style="margin:8px 0 0">Rarity</div>
-<div class="seg" id="gpFRar"><button type="button" data-q="c"><span class="pill r r-common">Common</span></button><button type="button" data-q="u"><span class="pill r r-uncommon">Uncommon</span></button><button type="button" data-q="r"><span class="pill r r-rare">Rare</span></button></div>
-<label for="gpFR">Rolls it took</label><input id="gpFR" type="number" min="0" step="1" inputmode="numeric" placeholder="Rolls it took">
-<label for="gpFG" style="margin-top:8px">Gems it took</label><input id="gpFG" type="number" min="0" step="1" inputmode="numeric" placeholder="Gems it took">
+<b id="gpFormTitle" class="gpTitle">Log your gempic</b>
+<div id="gpFSet" hidden></div>
+<div class="gpRow gpTwo"><input id="gpArtist" maxlength="120" type="text" placeholder="Artist name" aria-label="Artist name" autocomplete="off"><input id="gpSong" maxlength="120" type="text" placeholder="Song name" aria-label="Song name" autocomplete="off"></div>
+<div class="gpLine"><span>Type</span><div class="seg" id="gpFTyp"><button type="button" data-t="e"><span class="pill r r-epic">Epic</span></button><button type="button" data-t="l"><span class="pill r r-lyrics">Lyric</span></button></div></div>
+<div class="gpLine"><span>Rarity</span><div class="seg" id="gpFRar"><button type="button" data-q="c"><span class="pill r r-common">Common</span></button><button type="button" data-q="u"><span class="pill r r-uncommon">Uncommon</span></button><button type="button" data-q="r"><span class="pill r r-rare">Rare</span></button></div></div>
+<div class="gpLine" id="gpEdBox" hidden><span>Edition</span><div class="seg" id="gpFEd"><button type="button" data-e="d1"><span class="pill ed"><i>☀️</i>Day 1</span></button><button type="button" data-e="w1"><span class="pill ed"><i>🌙</i>Week 1</span></button></div></div>
+<div class="gpRow gpNums"><div id="gpEpBox" hidden><div id="gpNumBox"><label for="gpFNum">Epic #</label><input id="gpFNum" type="number" min="0" step="1" inputmode="numeric"></div></div>
+<div><label for="gpFR">Rolls</label><input id="gpFR" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="gpFG">Gems</label><input id="gpFG" type="number" min="0" step="1" inputmode="numeric"></div></div>
 <div class="note" id="gpFNote">Saving adds it to your history and resets your roll counters.</div>
 <div class="qfa"><button type="button" class="gb go" id="gpFSave">Save</button><button type="button" class="gb" id="gpFCancel">Cancel</button></div>
 </section>
@@ -4583,23 +4684,14 @@ body.guest .top #guestBack .lgS{display:inline}
 </div>
 </section>
 <section class="card gsec" id="qtForm" hidden>
-<div class="gh"><span class="sci" style="--c:#c084fc"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><div class="gt"><b id="qtFormTitle">Log your pull</b><span>Record what you pulled and how many quests it took.</span></div></div>
-<div class="note" id="qtFSet" hidden style="margin:0 0 10px"></div>
-<label for="qtArtist">What you pulled</label><input id="qtArtist" maxlength="120" type="text" placeholder="Artist name" autocomplete="off" style="margin-bottom:8px"><input id="qtSong" maxlength="120" type="text" placeholder="Song name" autocomplete="off">
-<div class="lbl" style="margin:8px 0 0">Type</div>
-<div class="seg" id="qtFTyp"><button type="button" data-t="s"><span class="pill r r-shiny">Shiny</span></button><button type="button" data-t="e"><span class="pill r r-epic">Epic</span></button><button type="button" data-t="l"><span class="pill r r-lyrics">Lyric</span></button></div>
-<div class="note" style="margin:0 0 6px">Saving a shiny keeps your quest count going. Epic or lyric resets it.</div>
-<div id="qtEpBox" hidden>
-<div id="qtNbBox"><div class="lbl" style="margin:8px 0 0">Epic style</div>
-<div class="seg" id="qtFNb"><button type="button" data-n="n">Numbered</button><button type="button" data-n="l">Numberless</button></div></div>
-<div id="qtNumBox" hidden><label for="qtFNum">Epic #</label><input id="qtFNum" type="number" min="0" step="1" inputmode="numeric" placeholder="Epic number"></div>
-</div>
-<div class="lbl" style="margin:8px 0 0">Rarity</div>
-<div class="seg" id="qtFRar"><button type="button" data-q="c"><span class="pill r r-common">Common</span></button><button type="button" data-q="u"><span class="pill r r-uncommon">Uncommon</span></button><button type="button" data-q="r"><span class="pill r r-rare">Rare</span></button></div>
-<label for="qtFN">Quests it took</label><input id="qtFN" type="number" min="0" step="1" inputmode="numeric" placeholder="Quests it took">
-<label for="qtTB" style="margin-top:8px">Artist quest count (before &rarr; after)</label>
-<div style="display:flex;gap:8px;align-items:center"><input id="qtTB" type="number" min="0" step="1" inputmode="numeric" placeholder="Before"><span>&rarr;</span><input id="qtTA" type="number" min="0" step="1" inputmode="numeric" placeholder="After"></div>
-<div class="note" style="margin:4px 0 0">After fills in as before + quests, but you can edit both (for example if rerolls count differently).</div>
+<b id="qtFormTitle" class="gpTitle">Log your pull</b>
+<div id="qtFSet" hidden></div>
+<div class="gpRow gpTwo"><input id="qtArtist" maxlength="120" type="text" placeholder="Artist name" aria-label="Artist name" autocomplete="off"><input id="qtSong" maxlength="120" type="text" placeholder="Song name" aria-label="Song name" autocomplete="off"></div>
+<div class="gpLine"><span>Type</span><div class="seg" id="qtFTyp"><button type="button" data-t="s"><span class="pill r r-shiny">Shiny</span></button><button type="button" data-t="e"><span class="pill r r-epic">Epic</span></button><button type="button" data-t="l"><span class="pill r r-lyrics">Lyric</span></button></div></div>
+<div id="qtEpBox" hidden><div class="gpLine" id="qtNbBox"><span>Style</span><div class="seg" id="qtFNb"><button type="button" data-n="n">Numbered</button><button type="button" data-n="l">Numberless</button></div></div></div>
+<div class="gpLine"><span>Rarity</span><div class="seg" id="qtFRar"><button type="button" data-q="c"><span class="pill r r-common">Common</span></button><button type="button" data-q="u"><span class="pill r r-uncommon">Uncommon</span></button><button type="button" data-q="r"><span class="pill r r-rare">Rare</span></button></div></div>
+<div class="gpRow gpNums"><div id="qtNumBox" hidden><label for="qtFNum">Epic #</label><input id="qtFNum" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="qtFN">Quests</label><input id="qtFN" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="qtTB">Before</label><input id="qtTB" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="qtTA">After</label><input id="qtTA" type="number" min="0" step="1" inputmode="numeric"></div></div>
+<div class="note qtHint">Saving a shiny keeps your quest count going. Epic or lyric resets it. Before and After are the artist’s quest count.</div>
 <div class="qfa"><button type="button" class="gb go" id="qtFSave">Save</button><button type="button" class="gb" id="qtFCancel">Cancel</button></div>
 </section>
 <section class="card gsec" id="qtCoinBox">
@@ -4729,6 +4821,36 @@ body.guest .top #guestBack .lgS{display:inline}
 <div id="tab-event" hidden>
 <div class="pTabs" id="evTabs"></div>
 <div class="pTabs" id="evOldTabs" hidden></div>
+<div id="evPaneCal" hidden>
+<section class="card gsec" id="evCal">
+<style>
+#tab-event #evTabs{padding:2px}
+#evCal .ec-key{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-bottom:12px}
+#evCal .ec-key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px}
+#evCal .ec-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+#evCal .h{background:var(--card);text-align:center;padding:8px 0;font-size:13px;font-weight:600}
+#evCal .d{background:var(--card);min-height:80px;padding:6px}
+#evCal .d.o{background:var(--bg);color:var(--mut)}#evCal .o .ec-ev{opacity:.55}
+#evCal .ec-ev{margin-top:8px;padding:5px 6px;border-radius:6px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);font-size:12px;font-weight:600}
+#evCal .s{display:none}
+@media(max-width:560px){#evCal .d{min-height:64px;padding:3px}#evCal .ec-ev{padding:4px 2px;font-size:10px;text-align:center}#evCal .l{display:none}#evCal .s{display:inline}}
+@media(max-width:600px){
+#tab-event #evCal{box-sizing:border-box;min-width:0;margin:14px -10px 0;padding:12px 6px}
+#tab-event #evCal .gh,#tab-event #evCal .ec-key{padding:0 6px}
+#evCal .ec-key{gap:4px 10px;font-size:12px}
+#evCal .ec-grid{border-radius:8px}
+#evCal .h{font-size:11px;padding:6px 0}
+#evCal .d{min-width:0;min-height:76px;padding:4px 2px;text-align:center}
+#evCal .d b{font-size:13px}
+#evCal .ec-ev{margin-top:8px;padding:8px 0;border-left:0;border-top:3px solid var(--c);font-size:11px;line-height:1.15;white-space:nowrap;overflow:hidden}
+}
+</style>
+<div class="gh"><div class="gt"><b>January 2027 calendar</b><span>These events are predicted from previous event data and may be wrong. This is not an official schedule.</span></div></div>
+<div class="ec-key"><span style="--c:#f59e0b">Epic hunt</span><span style="--c:#a78bfa">Rate boost</span><span style="--c:#38bdf8">Double XP</span><span style="--c:#f43f5e">Map drop</span><span style="--c:#34d399">Quest</span></div>
+<div style="font-size:13px;margin-bottom:12px;padding:0 6px">🎄 Christmas event ends <b>Thu, Jan 7 at 12 noon EST</b> (9 AM Pacific).</div>
+<div class="ec-grid"><div class="h">Sun</div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div><div class="h">Sat</div><div class="d o"><b>27</b></div><div class="d o"><b>28</b></div><div class="d o"><b>29</b><div class="ec-ev" style="--c:#a78bfa"><span class="l">Rate boost</span><span class="s">Rate</span></div></div><div class="d o"><b>30</b></div><div class="d o"><b>31</b><div class="ec-ev" style="--c:#38bdf8"><span class="l">Double XP</span><span class="s">2x XP</span></div></div><div class="d"><b>1</b></div><div class="d"><b>2</b><div class="ec-ev" style="--c:#f59e0b"><span class="l">Epic hunt</span><span class="s">Hunt</span></div></div><div class="d"><b>3</b></div><div class="d"><b>4</b></div><div class="d"><b>5</b><div class="ec-ev" style="--c:#f43f5e"><span class="l">Map drop</span><span class="s">Map</span></div></div><div class="d"><b>6</b></div><div class="d"><b>7</b><div class="ec-ev" style="--c:#a78bfa"><span class="l">Rate boost</span><span class="s">Rate</span></div><div class="ec-ev" style="--c:#22c55e"><span class="l">🎄 Christmas ends 12pm EST</span><span class="s">🎄 Ends</span></div></div><div class="d"><b>8</b></div><div class="d"><b>9</b><div class="ec-ev" style="--c:#38bdf8"><span class="l">Double XP</span><span class="s">2x XP</span></div></div><div class="d"><b>10</b></div><div class="d"><b>11</b></div><div class="d"><b>12</b><div class="ec-ev" style="--c:#f59e0b"><span class="l">Epic hunt</span><span class="s">Hunt</span></div></div><div class="d"><b>13</b></div><div class="d"><b>14</b><div class="ec-ev" style="--c:#f43f5e"><span class="l">Map drop</span><span class="s">Map</span></div></div><div class="d"><b>15</b></div><div class="d"><b>16</b><div class="ec-ev" style="--c:#34d399"><span class="l">Quest</span><span class="s">Quest</span></div></div><div class="d"><b>17</b></div><div class="d"><b>18</b></div><div class="d"><b>19</b><div class="ec-ev" style="--c:#a78bfa"><span class="l">Rate boost</span><span class="s">Rate</span></div></div><div class="d"><b>20</b></div><div class="d"><b>21</b><div class="ec-ev" style="--c:#38bdf8"><span class="l">Double XP</span><span class="s">2x XP</span></div></div><div class="d"><b>22</b></div><div class="d"><b>23</b><div class="ec-ev" style="--c:#f59e0b"><span class="l">Epic hunt</span><span class="s">Hunt</span></div></div><div class="d"><b>24</b></div><div class="d"><b>25</b></div><div class="d"><b>26</b><div class="ec-ev" style="--c:#f43f5e"><span class="l">Map drop</span><span class="s">Map</span></div></div><div class="d"><b>27</b></div><div class="d"><b>28</b><div class="ec-ev" style="--c:#a78bfa"><span class="l">Rate boost</span><span class="s">Rate</span></div></div><div class="d"><b>29</b></div><div class="d"><b>30</b><div class="ec-ev" style="--c:#38bdf8"><span class="l">Double XP</span><span class="s">2x XP</span></div></div><div class="d"><b>31</b></div><div class="d o"><b>1</b></div><div class="d o"><b>2</b></div><div class="d o"><b>3</b></div><div class="d o"><b>4</b></div><div class="d o"><b>5</b></div><div class="d o"><b>6</b></div></div>
+</section>
+</div>
 <div class="pTabs" id="evView" hidden></div>
 <div id="evPaneTrk">
 <div class="evOver" id="evOverNote" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div><b>This event is over</b><span>Trackers are locked. You can still expand them to view your saved counts.</span></div></div>
@@ -4807,7 +4929,8 @@ body.guest .top #guestBack .lgS{display:inline}
 </div>
 <section class="card" id="mkForm" hidden>
 <div class="mkfh"><b id="mkfTitle">Add purchase</b><span id="mkfSub">Fill in what you want to record.</span></div>
-<label class="mkfl" for="mkfT">Title</label><input id="mkfT" maxlength="300" type="text" placeholder="e.g. Jeff Williams #1" autocomplete="off">
+<label class="mkfl" for="mkfT">Name</label><input id="mkfT" maxlength="300" type="text" placeholder="e.g. Jolene" autocomplete="off">
+<label class="mkfl" for="mkfAr">Artist</label><input id="mkfAr" maxlength="300" type="text" placeholder="e.g. Dolly Parton" autocomplete="off">
 <div class="mkfl">Type</div><div class="mkcats" id="mkfCats" role="group" aria-label="Type"></div>
 <div id="mkfEp" class="mknb" hidden><button type="button" data-n="n">Numbered</button><button type="button" data-n="l">Numberless</button><input class="mknum" id="mkfNum" type="text" inputmode="numeric" maxlength="9" placeholder="Epic #" hidden></div>
 <div class="mkfr"><div><label class="mkfl" for="mkfW" id="mkfWL">Seller</label><input id="mkfW" maxlength="300" type="text" autocomplete="off"></div><div><label class="mkfl" for="mkfA" id="mkfAL">Cost</label><input id="mkfA" maxlength="300" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div></div>
@@ -5845,7 +5968,7 @@ function renderStats(){
     ["1:1 Profit",fmt(r.profit11),0,"#a78bfa",SHI.gem,"Estimated profit from 1:1 + 1k shinies"],
     ["Sold Profit",fmt(r.sold),0,"#f5b83d",SHI.coins,"Total from all sold items"]
   ];
-  $("outputs").innerHTML=C.map(([l,v,sg,c,ic,sub])=>`<div class="sc" style="--c:${c}"><div class="sct"><span class="sci">${ic}</span><span class="scl">${l}</span></div><div class="scv val${sg<0?" neg":""}">${v}</div></div>`).join("");
+  $("outputs").innerHTML=C.map(([l,v,sg,c,ic,sub])=>`<div class="sc" style="--c:${c}"><div class="sct"><span class="sci">${ic}</span><span class="scl">${l}</span></div><div class="scv val${sg<0?" neg":sg>0&&l==="Net Gain"?" pos":""}">${v}</div></div>`).join("");
 }
 function calc(){
   updateLabels();
@@ -5853,11 +5976,30 @@ function calc(){
   const days=shDays();
   const card=([l,v,sign])=>`<div class="card"><div class="lbl">${l}</div><div class="val ${sign>0?"pos":sign<0?"neg":""}">${v}</div></div>`;
   renderStats();
-  $("invOut").innerHTML=[["Shinies Remaining",remaining,0],["Total Sales",fmt(total)],["Cost",fmt(cost)]].map(card).join("");
+  shResults();
   try{if(typeof shFxScan==="function")shFxScan()}catch(e){}
   $("days").textContent=s.start?`Day ${days} since ${s.start} (updates automatically with today's date)`:"Start date is set automatically when you add your first entry";
 }
 
+function shResults(){
+  const r=results(s);
+  const src=[["Commons",num("commons"),"commonPrice","#3ddc5a"],["Uncommons",num("uncommons"),"uncommonPrice","#8b3cf0"],["Rares",num("rares"),"rarePrice","#f08a2c"],["1:1",num("oneOne"),"oneOnePrice","#60a5fa"]];
+  const parts=src.map(([n,q,k,c])=>[n,q*num(k),c]).concat([["Misc",num("misc"),"#f472b6"]]);
+  const sum=parts.reduce((a,x)=>a+Math.max(0,x[1]),0);
+  const box=(l,v,cls)=>`<div class="shEq"><span>${l}</span><b class="val ${cls||""}">${v}</b></div>`;
+  $("invOut").innerHTML=`<div class="shFlow">${box("Total sales",fmt(r.total))}<i>\u2212</i>${box("Cost",fmt(r.cost))}<i>=</i>${box("Net",fmt(r.net),r.net>0?"pos":r.net<0?"neg":"")}</div><div class="shBar">${parts.filter(x=>x[1]>0&&sum).map(x=>`<span style="width:${x[1]/sum*100}%;background:${x[2]}"></span>`).join("")}</div><div class="shLeg">${parts.map(x=>`<span style="--c:${x[2]}">${x[0]} <b>${fmt(x[1])}</b></span>`).join("")}</div>`;
+
+  $("shKBuy").textContent=num("bought").toLocaleString("en-US")+" bought";
+  [["costEach",SHI.coins],["start",SHI.cal]].forEach(([k,ic])=>{
+    const card=els[k]&&els[k].closest(".card");
+    if(card&&!card.querySelector(".sci"))card.insertAdjacentHTML("afterbegin",'<span class="sci">'+ic+'</span>');
+  });
+  src.forEach(([n,q,k])=>{
+    const card=els[k]&&els[k].closest(".card");if(!card)return;
+    let t=card.querySelector(".shSub");if(!t){t=document.createElement("div");t.className="shSub";card.appendChild(t)}
+    t.textContent=q.toLocaleString("en-US")+" \u00d7 "+fmt(num(k))+" = "+fmt(q*num(k));
+  });
+}
 /* ---------- history log ---------- */
 let log=[],pend=null,pendTimer=null;
 /* the shiny history only keeps the past 2 days, in memory and in the database */
@@ -6148,7 +6290,7 @@ function epStats(){
     [nl?"Missing":"Unknown Slots",nl?nn-ng:unk,"#94a3b8",IC.frame]
   ];
   $("epTop").innerHTML=C.map(([l,v,c,ic])=>`<div class="sc side" style="--c:${c}"><span class="sci">${ic}</span><div class="scl">${l}</div><div class="scv">${v}</div></div>`).join("")+(!showComp?"":
-   `<div class="sc side epComp" style="--c:#a78bfa"><span class="sci">${IC.spark}</span><div class="scl">Completion</div><div class="scv">${pct.toFixed(1)}%</div><div class="epbar"><i style="width:${pct}%"></i></div><div class="scs">${dn} / ${tot} ${nf==="ly"?"lyrics":"epics"}</div></div>`);
+   `<div class="sc side epComp" style="--c:#a78bfa"><span class="sci">${IC.spark}</span><div class="scl">Completion</div><div class="scv">${pct.toFixed(1)}%</div><div class="epbar"><i style="width:${pct}%"></i></div><div class="scs">${dn} / ${tot}<span class="epW"> ${nf==="ly"?"lyrics":"epics"}</span></div></div>`);
 }
 function renderMeta(){
   const hm=holderMap();
@@ -6272,7 +6414,7 @@ holderList.addEventListener("keydown",ev=>{
 $("epNoHold").onclick=()=>{EP.nh=!EP.nh;LS("tracker.epnh",EP.nh?"1":"0");renderEpics()};
 $("epSort").addEventListener("change",()=>{EP.o=$("epSort").value;renderEpics()});
 $("epSearch").addEventListener("input",ev=>{eq=ev.target.value.trim();renderEpics();renderMeta()});
-function setNF(v){nf=v;LS("tracker.nf",v);setView(curView);epStats();[...$("nfBar").children].forEach(x=>x.classList.toggle("on",x.dataset.nf===v))}
+function setNF(v){nf=v;LS("tracker.nf",v);setView(curView);renderMeta();[...$("nfBar").children].forEach(x=>x.classList.toggle("on",x.dataset.nf===v))}
 setNF(nf);
 $("nfBar").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;setNF(b.dataset.nf);renderEpics()});
 $("vHolder").onclick=()=>setView(curView==="holder"?"epic":"holder");
@@ -8615,7 +8757,7 @@ function showTab(n){
   if(n==="sound"){const gb=$("sdGuestBack");if(gb)gb.style.display=guest?"":"none";applySoundOwnerUI()}
   if(n==="reports"&&typeof admOpen==="function")admOpen();
   if(n==="home")renderOverview();
-  if(n==="event"){try{evV="trk";renderEvent()}catch(e){}} /* entering Events starts on Tracker */
+  if(n==="event"){try{evV="trk";evCal=false;renderEvent()}catch(e){}} /* entering Events starts on Tracker */
   evPV(n);
   if(!guest)LS("tracker.tab",n);
 }
@@ -9291,6 +9433,7 @@ function evRenderShop(cfg,s,t,rs){
     return `<div class="pcat" style="--c:#fb923c"><div class="pch"><span class="sci">${EV_BAG}</span><div class="pcn"><b>${esc(n)}</b><span class="pco">${cost} ${esc(rs[0])}</span></div></div><div class="gcost"><input type="number" inputmode="numeric" min="0" step="1" value="${c}" data-si="${i}" aria-label="${esc(n)} bought"><button type="button" data-si="${i}" data-d="-1"${c<=0?" disabled":""} aria-label="Remove one">\u2212</button><button type="button" class="gplus" data-si="${i}" data-d="1" aria-label="Add one">+</button></div><div class="ps">${c?nfmt(c*cost)+" "+esc(rs[0])+" spent":"None bought yet"}</div></div>`}).join("");
   $("evShopTot").innerHTML=`${esc(rs[0][0].toUpperCase()+rs[0].slice(1))} spent:<b>${nfmt(spent)}</b> \u00b7 Left:<b${left<0?' class="neg"':""}>${nfmt(left)}</b>${left<0?' <span title="You have spent more than the '+esc(rs[0])+' you have tracked">(more than tracked)</span>':""}`;
 }
+let evCal=false;
 let evV="trk"; /* always opens on Tracker (events without one fall back to their first view) */
 let evOnly={};try{evOnly=JSON.parse(LS("tracker.evonly")||"{}")||{}}catch(e){}
 /* events with "vars" (e.g. Halloween) track several versions of each song: got[i] is a bitmask, one bit per version */
@@ -9363,7 +9506,7 @@ function renderEvent(){
   const cfg=evCfg(),s=evS(),t=evSum(cfg,s.c);
   const tbtn=(id,nm,on,ex)=>`<button type="button" data-ev="${id}"${on?' class="on"':""} title="${esc(nm)}" aria-label="${esc(nm)}"><span class="ei" aria-hidden="true">${EVICO[id]||"\u2728"}</span><span class="en">${esc(nm)}</span></button>`;
   const hasOld=EVTS.some(x=>x.old&&!x.hidden);
-  $("evTabs").innerHTML=EVTS.filter(x=>!x.hidden&&!x.old).map(x=>tbtn(x.id,x.name,x.id===cfg.id)).join("")+(hasOld?tbtn("__old","Older events",!!cfg.old):"");
+  $("evTabs").innerHTML=EVTS.filter(x=>!x.hidden&&!x.old).map(x=>tbtn(x.id,x.name,!evCal&&x.id===cfg.id)).join("")+(hasOld?tbtn("__old","Older events",!evCal&&!!cfg.old):"")+`<button type="button" data-ev="__cal"${evCal?' class="on"':""} title="Calendar" aria-label="Calendar"><span class="ei" aria-hidden="true">\ud83d\udcc5</span><span class="en">Calendar</span></button>`;
   $("evOldTabs").hidden=!(hasOld&&cfg.old);
   $("evOldTabs").innerHTML=EVTS.filter(x=>x.old&&!x.hidden).map(x=>`<button type="button" data-ev="${x.id}"${x.id===cfg.id?' class="on"':""}><span class="ei" aria-hidden="true">${EVICO[x.id]||"\u2728"}</span>${esc(x.name)}</button>`).join("");
     $("evOdds").innerHTML=evRw(cfg).map(r=>{const m=evMeta(r[3]||{});return `<div class="uo" style="--c:${m[0]}" title="${esc(r[1])}"><i>${pIco(m[1])}</i><span class="un">${esc(r[1])}</span><b>${r[2]}</b></div>`}).join("");
@@ -9407,6 +9550,8 @@ function renderEvent(){
   const EVVI={trk:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',col:'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'};
   $("evView").innerHTML=views.map(([v,n])=>`<button type="button" data-v="${v}"${v===evV?' class="on"':""}><svg class="stI" viewBox="0 0 24 24" aria-hidden="true">${EVVI[v]||""}</svg>${n}</button>`).join("");
   $("evPaneTrk").hidden=evV!=="trk";$("evPaneCol").hidden=evV!=="col";$("evPaneInfo").hidden=evV!=="info";
+  $("evPaneCal").hidden=!evCal;
+  if(evCal){["evOldTabs","evView","evPaneTrk","evPaneCol","evPaneInfo"].forEach(i=>{$(i).hidden=true})}
   if(evV==="col")evRenderCol(cfg,s);
   $("evHistSum").textContent="History"+(s.history.length?" ("+s.history.length+")":"");
   $("evHist").innerHTML=s.history.map((h,i)=>{
@@ -9547,7 +9692,9 @@ async function loadEvent(){
 function evPickTab(ev2){
   const b=ev2.target.closest("button[data-ev]");if(!b)return;
   let id=b.dataset.ev;
-  if(id==="__old"){const o=EVTS.filter(x=>x.old&&!x.hidden);if(!o.length)return;if(evCfg().old)return;id=(o.find(x=>x.id===LS("tracker.evold"))||o[0]).id}
+  if(id==="__cal"){evCal=true;renderEvent();return}
+  const wasCal=evCal;evCal=false;
+  if(id==="__old"){const o=EVTS.filter(x=>x.old&&!x.hidden);if(!o.length)return;if(evCfg().old){if(wasCal)renderEvent();return}id=(o.find(x=>x.id===LS("tracker.evold"))||o[0]).id}
   if(EVTS.find(x=>x.id===id)&&EVTS.find(x=>x.id===id).old)LS("tracker.evold",id);
   evSel=id;LS("tracker.evtab",evSel);evV="trk";evEndOpen={};$("evSearch").value="";renderEvent();
 }
@@ -9815,7 +9962,7 @@ const gpWhen=t=>t?new Date(t).toLocaleString("en-US",{month:"short",day:"numeric
 function gpNorm(d){d=d||{};return{cost:gpNum(d.cost),reroll:!!d.reroll,setId:String(d.setId||"").slice(0,24),start:+d.start||0,seq:gpNum(d.seq),
   r:Array.isArray(d.r)?d.r.map(e=>({c:gpNum(e&&e.c),x:e&&e.x?1:0})):[],
   log:Array.isArray(d.log)?d.log.map(e=>({i:gpNum(e&&e.i),t:+(e&&e.t)||0,c:gpNum(e&&e.c),x:e&&e.x?1:0,h:e&&e.h?1:0})).filter(e=>e.t>=Date.now()-GP_DAY).slice(0,GP_LOG_MAX):[],
-  history:Array.isArray(d.history)?d.history.map(h=>({t:+h.t||0,start:+h.start||0,rolls:gpNum(h.rolls),gems:gpNum(h.gems),rr:gpNum(h.rr),artist:String(h.artist||"").slice(0,120),song:String(h.song||"").slice(0,120),rar:["c","u","r"].includes(h.rar)?h.rar:"",typ:h.typ==="e"||h.typ==="l"?h.typ:"",nb:h.typ==="e"&&(h.nb==="n"||h.nb==="l")?h.nb:"",num:h.typ==="e"&&h.nb==="n"?gpNum(h.num):0,sid:String(h.sid||"").slice(0,24)})):[]}}
+  history:Array.isArray(d.history)?d.history.map(h=>({t:+h.t||0,start:+h.start||0,rolls:gpNum(h.rolls),gems:gpNum(h.gems),rr:gpNum(h.rr),artist:String(h.artist||"").slice(0,120),song:String(h.song||"").slice(0,120),rar:["c","u","r"].includes(h.rar)?h.rar:"",typ:h.typ==="e"||h.typ==="l"?h.typ:"",nb:h.typ==="e"&&(h.nb==="n"||h.nb==="l")?h.nb:"",num:h.typ==="e"&&h.nb==="n"?gpNum(h.num):0,ed:(h.typ==="e"||h.typ==="l")&&(h.ed==="d1"||h.ed==="w1")?h.ed:"",sid:String(h.sid||"").slice(0,24)})):[]}}
 function gpTitle(h){return h.song&&h.artist?h.song+" \u2013 "+h.artist:(h.song||h.artist||"")}
 const GPRAR={c:["common","Common"],u:["uncommon","Uncommon"],r:["rare","Rare"]};
 /* history filters: keys listed here are hidden. Entries with no type/rarity set are not affected by that row. */
@@ -9901,7 +10048,8 @@ function renderGempic(){
     const nR=h.rolls||0,rrN=Math.min(nR,Math.max(0,h.rr||0)),exR=nR>0?nR/(rrN*gpP(1)+(nR-rrN)*gpP(0)):ghEx,pr=nR>0&&h.gems>0?h.gems/nR:(hs&&hs.gems>0?hs.gems:0),eg=exR*pr;
     if(nR>0){const r=nR/exR,c=r<=.6?"lk":r>=1.5?"bd":"av",w=Math.max(4,Math.min(100,Math.round(r/2*100)));
       lk='<div class="phl '+c+'" title="Expected about '+nfmt(Math.round(exR))+' rolls'+(pr>0?' ('+nfmt(Math.round(eg))+' gems at '+nfmt(Math.round(pr))+' gems per roll)':'')+(rrN?', '+nfmt(rrN)+' of '+nfmt(nR)+' rolls had reroll':'')+'"><div class="tr"><i style="width:'+w+'%"></i></div><small>'+(c==="lk"?"Lucky":c==="bd"?"Unlucky":"Average")+" \u00b7 "+(r<1?Math.round((1-r)*100)+"% under":Math.round((r-1)*100)+"% over")+"</small></div>"}
-    const tp=h.typ?pl(h.typ==="e"?"epic":"lyrics",h.typ==="e"?"Epic"+epN:"Lyric").replace('class="pill r','class="pill r qhrp'):"";
+    const tg=h.typ?pl(h.typ==="e"?"epic":"lyrics",h.typ==="e"?"Epic"+epN:"Lyric").replace('class="pill r','class="pill r qhrp'):"";
+    const tp=h.ed?tg.replace(/<\/span>$/,gpSeal(h.ed)+"</span>"):tg;
     const sub=(ttl?"<span>Saved "+fmtD(h.t)+"</span>":"")+(ep?'<span class="qhn">'+ep+"</span>":"");
     return out+`<div class="qhc${h.rar?"":" nr"}${x}" data-r="${h.rar}" data-t="${h.typ}"><div class="qhb"><div class="qpt${art?" qp2":""}">${tp}${art?`<div class="qht"><strong>${head}</strong><div class="qha">${art}</div></div>`:`<strong>${head}</strong>`}</div>${sub?`<div class="qsubl">${sub}</div>`:""}</div><div class="phs"><span class="phc"><span class="qhv">${nfmt(h.rolls)}</span><span class="u">rolls</span>${h.rr?'<span class="u">'+nfmt(h.rr)+" w/ reroll</span>":""}</span>${lk}</div><div class="qhd"><span>${nfmt(h.gems)} gems</span></div><span class="qact"><button type="button" class="x" data-hedit="${i}" aria-label="Edit entry" title="Edit"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="x" data-hdel="${i}" aria-label="Delete entry">\u2715</button></span></div>`}).join("");
   formRescue("gpForm");$("gpHist").innerHTML=H.length&&!HV.length?'<div class="qsubl" style="padding:14px 4px;color:var(--mut)">No gempics match these filters.</div>':ghCards;try{formReinsert("gpForm","gpHist",gpEdit)}catch(e0){};
@@ -10110,9 +10258,13 @@ $("gpUndo").onclick=()=>{
   if(!gp.r.length)gp.start=0;
   saveGempic();renderGempic();
 };
-let gpEdit=-1,gpFRar="",gpFTyp="",gpFSid="";
+let gpEdit=-1,gpFRar="",gpFTyp="",gpFSid="",gpFEd="";
+const gpEdSync=()=>[...$("gpFEd").children].forEach(b=>b.classList.toggle("on",b.dataset.e===gpFEd));
+$("gpFEd").addEventListener("click",ev=>{const b=ev.target.closest("button[data-e]");if(!b)return;gpFEd=gpFEd===b.dataset.e?"":b.dataset.e;gpEdSync()});
+/* edition emote, worn inside the type tag */
+function gpSeal(ed){if(ed==="d1"||ed==="w1"){const n=ed==="d1"?"Day 1":"Week 1";return '<svg class="gpMk" viewBox="0 0 100 100" role="img" aria-label="'+n+'"><title>'+n+'</title><polygon points="92.0,50.0 96.1,59.2 88.8,66.1 89.1,76.1 79.7,79.7 76.1,89.1 66.1,88.8 59.2,96.1 50.0,92.0 40.8,96.1 33.9,88.8 23.9,89.1 20.3,79.7 10.9,76.1 11.2,66.1 3.9,59.2 8.0,50.0 3.9,40.8 11.2,33.9 10.9,23.9 20.3,20.3 23.9,10.9 33.9,11.2 40.8,3.9 50.0,8.0 59.2,3.9 66.1,11.2 76.1,10.9 79.7,20.3 89.1,23.9 88.8,33.9 96.1,40.8" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle">'+ed.toUpperCase()+"</text></svg>"}const k=ed==="d1"?"day1":ed==="w1"?"week1":ed,m=MED.find(e=>e[0]===k);return m?'<span class="gpSeal" role="img" aria-label="'+m[1]+'" title="'+m[1]+'">'+m[2]+"</span>":""}
 function gpSyncEp(){
-  $("gpEpBox").hidden=gpFTyp!=="e";
+  $("gpEpBox").hidden=gpFTyp!=="e";$("gpEdBox").hidden=!gpFTyp;
 }
 /* edit a history entry in place: the log form moves under the clicked card, and goes back to the Track tab when closed */
 function formHome(f){if(f&&f._ph&&f.dataset.inl){f._ph.after(f);delete f.dataset.inl}}
@@ -10127,7 +10279,7 @@ function gpOpenForm(i){
   $("gpFormTitle").textContent=h?"Edit gempic":"Log your gempic";
   $("gpArtist").value=h?h.artist:(S?S.name:"");$("gpSong").value=h?h.song:"";
   $("gpFNum").value=h&&h.num?h.num:"";
-  gpFRar=h?h.rar:"";gpFTyp=h?h.typ:"";
+  gpFRar=h?h.rar:"";gpFTyp=h?h.typ:"";gpFEd=h&&h.ed||"";gpEdSync();
   [...$("gpFTyp").children].forEach(b=>b.classList.toggle("on",b.dataset.t===gpFTyp));
   [...$("gpFRar").children].forEach(b=>b.classList.toggle("on",b.dataset.q===gpFRar));
   gpSyncEp();
@@ -10145,9 +10297,9 @@ $("gpFCancel").onclick=gpCloseForm;
 $("gpFSave").onclick=()=>{
   const artist=$("gpArtist").value.trim().slice(0,120),song=$("gpSong").value.trim().slice(0,120),nb=gpFTyp==="e"?"n":"",num=nb==="n"?gpNum($("gpFNum").value):0,rolls=gpNum($("gpFR").value),gems=gpNum($("gpFG").value);
   if(gpEdit>=0){
-    const h=gp.history[gpEdit];if(h){h.artist=artist;h.song=song;h.typ=gpFTyp;h.nb=nb;h.num=num;h.rar=gpFRar;h.rolls=rolls;h.gems=gems}
+    const h=gp.history[gpEdit];if(h){h.artist=artist;h.song=song;h.typ=gpFTyp;h.nb=nb;h.num=num;h.ed=gpFTyp?gpFEd:"";h.rar=gpFRar;h.rolls=rolls;h.gems=gems}
   }else{
-    const q=gpSum(),FS=gpSetBy(gpFSid),e={t:Date.now(),start:gp.start,rolls:rolls,gems:gems,rr:q.rr,artist:artist,song:song,typ:gpFTyp,nb:nb,num:num,rar:gpFRar,sid:FS?FS.id:""};
+    const q=gpSum(),FS=gpSetBy(gpFSid),e={t:Date.now(),start:gp.start,rolls:rolls,gems:gems,rr:q.rr,artist:artist,song:song,typ:gpFTyp,nb:nb,num:num,ed:gpFTyp?gpFEd:"",rar:gpFRar,sid:FS?FS.id:""};
     if(gp.log.length)gp.log[0].h=1;
     gp=gpNorm({cost:gp.cost,reroll:gp.reroll,setId:gp.setId,seq:gp.seq,log:gp.log,history:[e,...gp.history]});
   }
@@ -12165,7 +12317,7 @@ function qtSyncEp(){
 function qtOpenForm(i){if(i<0)formHome($("qtForm"));
   qtEdit=i;const h=i>=0?qt.history[i]:null;
   const S=h?null:qtSetCur();qtFSid=S?S.id:"";
-  $("qtFormTitle").textContent=h?"Edit pull":"Log your pull";
+  $("qtFormTitle").textContent=h?"Edit pull":"Log your pull";$("qtForm").classList.toggle("qtEd",!!h);
   $("qtArtist").value=h?(h.artist||(h.song?"":h.name)):(S?S.name:"");
   $("qtSong").value=h?h.song:"";
   const ns=S||(h&&h.sid?qtSetBy(h.sid):null);
@@ -12331,7 +12483,7 @@ renderGempic();
 /* ---------- purchases ---------- */
 /* ---------- market: purchases + sold items (both stored in one saved record) ---------- */
 /* [key, label, pill class, emoji (editions only), group heading]; saved keys epic/lyric/shiny/moment/other are unchanged */
-const MED=[["lucky","Lucky","\ud83c\udf40"],["coachella","Coachella","\ud83c\udf34"],["mayflower","May Flower","\ud83c\udf38"],["pridemap","PrideMap","\ud83c\udf08"],["summersplash","Summer Splash","\ud83d\udc1a"],["soundfall","Soundfall","\ud83c\udf41"],["freshman","Freshman","\ud83e\udd6b"],["day1","Day 1","\u2600\ufe0f"],["week1","Week 1","\ud83c\udf19"],["halloween","Halloween","\ud83c\udf83"],["grammys","Grammys","\ud83c\udfc6"],["lovers","Lovers","\ud83d\udc96"],["aprilfools","April Fools","\ud83e\udd21"],["worldtour","World Tour","\u2708\ufe0f"]];
+const MED=[["lucky","Lucky","\ud83c\udf40"],["coachella","Coachella","\ud83c\udf34"],["mayflower","May Flower","\ud83c\udf38"],["pridemap","PrideMap","\ud83c\udf08"],["summersplash","Summer Splash","\ud83d\udc1a"],["soundfall","Soundfall","\ud83c\udf41"],["freshman","Freshman","\ud83e\udd6b"],["day1","Day 1","\u2600\ufe0f"],["week1","Week 1","\ud83c\udf19"],["halloween","Halloween","\ud83c\udf83"],["christmas","Christmas","\ud83c\udf84"],["grammys","Grammys","\ud83c\udfc6"],["lovers","Lovers","\ud83d\udc96"],["aprilfools","April Fools","\ud83e\udd21"],["worldtour","World Tour","\u2708\ufe0f"]];
 /* an item has one type/edition (cat) plus an optional rarity tier, so a "rare epic" is possible */
 const MTIER=["common","uncommon","rare"];
 const MCAT=[["common","Common","common",0,"Rarity"],["uncommon","Uncommon","uncommon",0,"Rarity"],["rare","Rare","rare",0,"Rarity"],["shiny","Shiny","shiny",0,"Type"],["epic","Epic","epic",0,"Type"],["radiant","Radiant","radiant",0,"Type"],["moment","Moment","moment",0,"Type"],["lyric","Lyric","lyrics",0,"Type"],["exclusive","Exclusive","exclusive",0,"Type"]]
@@ -12341,15 +12493,18 @@ const mkPl=c=>{const m=mcat(c);return m[3]?'<span class="pill ed"><i>'+m[3]+'</i
 /* buttons with a small heading each time the group changes (Rarity / Edition) */
 const mkGrouped=(cats,fn,cls)=>{let g="",o="";cats.forEach(c=>{const gr=c[4]||"";if(gr&&gr!==g)o+='<div class="'+cls+'">'+gr+'</div>';g=gr;o+=fn(c)});return o};
 /* first guess for items saved before categories existed; editable on each item */
-const mcatGuess=t=>/lyric/i.test(t)?"lyric":/shiny/i.test(t)?"shiny":/moment/i.test(t)?"moment":/radiant/i.test(t)?"radiant":/exclusive/i.test(t)?"exclusive":/epic|#\s*\d/i.test(t)?"epic":(MED.find(e=>new RegExp("\\b"+e[1].toLowerCase().replace(/\s+/g,"\\s*")+"\\b","i").test(t))||["other"])[0];
+const mtypeGuess=t=>/lyric/i.test(t)?"lyric":/shiny/i.test(t)?"shiny":/moment/i.test(t)?"moment":/radiant/i.test(t)?"radiant":/exclusive/i.test(t)?"exclusive":/epic|#\s*\d/i.test(t)?"epic":"";
+const medGuess=t=>(MED.find(e=>new RegExp("\\b"+e[1].toLowerCase().replace(/\s+/g,"\\s*")+(e[0]==="christmas"?"\\s*edition":"")+"\\b","i").test(t))||[""])[0];
+const isEd=c=>MED.some(e=>e[0]===c);
 const mtierGuess=t=>/\buncommon\b/i.test(t)?"uncommon":/\bcommon\b/i.test(t)?"common":/\brare\b/i.test(t)?"rare":"";
-const mkMatch=(b,f)=>MTIER.includes(f)?b.tier===f:b.cat===f;
+const mkMatch=(b,f)=>MTIER.includes(f)?b.tier===f:isEd(f)?b.ed===f:b.cat===f;
+const mkType=(x,title)=>{const ed=isEd(x.ed)?x.ed:isEd(x.cat)?x.cat:x.ed===""?"":medGuess(title);const ok=MCAT.some(c=>c[0]===x.cat&&!MTIER.includes(c[0])&&!isEd(c[0]));const cat=ok?x.cat:x.cat===""&&ed?"":mtypeGuess(title);return{cat:cat||(ed?"":"other"),ed:ed}};
 const MK={
   buy:{key:"items",list:"buyList",sum:"buySum",search:"buySearch",sort:"buySort",bar:"buyCatM",btn:"buyCat",wrap:"buyCatW",tog:"buyToggle",inp:"newBuy",add:"addBuy",noun:"purchase",nounP:"purchases",total:"total cost",amt:["cost"],who:["seller"],def:()=>[{k:"Seller",v:""},{k:"Cost",v:""}],q:"",f:"all",o:"new",open:new Set()},
   sold:{key:"sold",list:"soldList",sum:"soldSum",search:"soldSearch",sort:"soldSort",bar:"soldCatM",btn:"soldCat",wrap:"soldCatW",tog:"soldToggle",inp:"newSold",add:"addSold",noun:"sold item",nounP:"sold items",total:"total earned",amt:["price","sold for","sale price"],who:["buyer"],def:()=>[{k:"Buyer",v:""},{k:"Price",v:""}],q:"",f:"all",o:"new",open:new Set()}
 };
 const MSORT=[["new","Newest first"],["old","Oldest first"],["hi","Amount: high to low"],["lo","Amount: low to high"],["az","Title A\u2013Z"]];
-const bitems=(a,def)=>Array.isArray(a)?a.map(x=>{const title=String(x.title||"");return{id:String(x.id||Date.now()+Math.random()),title:title,t:+x.t||0,cat:MCAT.some(c=>c[0]===x.cat&&!MTIER.includes(c[0]))?x.cat:mcatGuess(title),tier:MTIER.includes(x.tier)?x.tier:(MTIER.includes(x.cat)?x.cat:""),nb:x.nb==="n"||x.nb==="l"?x.nb:"",num:String(x.num||"").replace(/\D/g,"").slice(0,9),fields:Array.isArray(x.fields)&&x.fields.length?x.fields.map(f=>({k:String(f.k||""),v:String(f.v||"")})):def()}}):[];
+const bitems=(a,def)=>Array.isArray(a)?a.map(x=>{const title=String(x.title||"");return{id:String(x.id||Date.now()+Math.random()),title:title,artist:String(x.artist||""),t:+x.t||0,...mkType(x,title),tier:MTIER.includes(x.tier)?x.tier:(MTIER.includes(x.cat)?x.cat:""),nb:x.nb==="n"||x.nb==="l"?x.nb:"",num:String(x.num||"").replace(/\D/g,"").slice(0,9),fields:Array.isArray(x.fields)&&x.fields.length?x.fields.map(f=>({k:String(f.k||""),v:String(f.v||"")})):def()}}):[];
 const bnorm=d=>{d=d||{};return{items:bitems(d.items,MK.buy.def),sold:bitems(d.sold,MK.sold.def)}};
 let buys=bnorm(),buyDB=true,buyT=null,mkMode=LS("tracker.mk")==="sold"?"sold":"buy";
 /* use only the first amount in the field, ignoring "#1"-style numbers, so notes like "12 + Bocchi #1" don't add digits */
@@ -12361,7 +12516,7 @@ const mkTotal=k=>buys[MK[k].key].reduce((a,b)=>a+mkAmt(k,b),0);
 function mkView(k){
   const M=MK[k],q=M.q.toLowerCase();
   let list=buys[M.key].map((b,i)=>[b,i]);
-  if(q)list=list.filter(([b])=>b.title.toLowerCase().includes(q)||b.fields.some(f=>f.v.toLowerCase().includes(q)||f.k.toLowerCase().includes(q)));
+  if(q)list=list.filter(([b])=>b.title.toLowerCase().includes(q)||b.artist.toLowerCase().includes(q)||b.fields.some(f=>f.v.toLowerCase().includes(q)||f.k.toLowerCase().includes(q)));
   if(M.f!=="all")list=list.filter(([b])=>mkMatch(b,M.f));
   /* date sorts use the entry's own date (b.t); ties keep the order they were added */
   if(M.o==="new")list.sort((x,y)=>(y[0].t||0)-(x[0].t||0)||x[1]-y[1]);
@@ -12388,21 +12543,21 @@ const mkPill=mkPl;
 const mkRC=b=>({common:"#3ddc5a",uncommon:"#a066ff",rare:"#f08a2c"})[b.tier]||({epic:"#e88ab0",lyric:"#f0d8b0",shiny:"#7c7cff",radiant:"#fbbf24",moment:"#60a5fa",exclusive:"#f472b6"})[b.cat]||"var(--mut)";
 const mkEpN=b=>b.cat==="epic"&&b.nb==="n"&&b.num?" #"+nfmt(+b.num):"";
 const mkEp=b=>b.cat==="epic"?(b.nb==="n"?(b.num?"":"Numbered"):b.nb==="l"?"Numberless":""):"";
-const mkTop=(k,b)=>{const w=mkWho(k,b),ep=mkEp(b),t=esc(b.title)||"Untitled",pl=mkPill(b.cat).replace('class="pill','class="pill qhrp').replace(/(r-epic">Epic)(<\/span>)/,'$1'+esc(mkEpN(b))+'$2');
-  return '<div class="qpt qp2">'+pl+(w?'<div class="qht"><strong>'+t+'</strong><div class="qha">'+esc(w)+'</div></div>':'<strong>'+t+'</strong>')+'</div><div class="qsubl"><span>Saved '+fmtD(b.t)+'</span>'+(ep?'<span class="qhn">'+ep+'</span>':'')+'</div>'};
+const mkTop=(k,b)=>{const w=mkWho(k,b),nl=b.cat==="epic"&&b.nb==="l",ep=nl?"":mkEp(b),t=esc(b.title)||"Untitled",sl=b.cat&&b.ed&&isEd(b.ed)?(b.ed==="day1"?"d1":b.ed==="week1"?"w1":b.ed):"",pl=[b.cat,sl?"":b.ed].filter(Boolean).map(mkPl).join("").replace(/class="pill/g,'class="pill qhrp').replace(/(r-epic">Epic)(<\/span>)/,(m,a,z)=>(nl?a.replace(/Epic$/,"Numberless Epic"):a+esc(mkEpN(b)))+z).replace(/<\/span>$/,m=>(sl?gpSeal(sl):"")+m);
+  return '<div class="qpt qp2">'+pl+(w||b.artist?'<div class="qht"><strong>'+t+'</strong><div class="qha">'+esc([b.artist,w].filter(Boolean).join(" \u00b7 "))+'</div></div>':'<strong>'+t+'</strong>')+'</div><div class="qsubl"><span>Saved '+fmtD(b.t)+'</span>'+(ep?'<span class="qhn">'+ep+'</span>':'')+'</div>'};
 const mkNum=(k,b)=>{const a=mkAmt(k,b);return '<span class="qhv">'+(a?nfmt(a):"\u2014")+'</span><span class="u">'+(k==="sold"?"Sold for":"Cost")+'</span>'};
 function renderMk(k){
   const M=MK[k],arr=buys[M.key],v=mkView(k);
   /* filter chips with counts (counts ignore the category filter but respect search) */
   const q=M.q.toLowerCase();
-  const base=arr.filter(b=>!q||b.title.toLowerCase().includes(q)||b.fields.some(f=>f.v.toLowerCase().includes(q)||f.k.toLowerCase().includes(q)));
+  const base=arr.filter(b=>!q||b.title.toLowerCase().includes(q)||b.artist.toLowerCase().includes(q)||b.fields.some(f=>f.v.toLowerCase().includes(q)||f.k.toLowerCase().includes(q)));
   const mkLbl=f=>f==="all"?"All categories":mkPl(f);
   const mkCnt=f=>f==="all"?base.length:base.filter(b=>mkMatch(b,f)).length;
   $(M.btn).innerHTML=`<span class="mkDDt">${mkLbl(M.f)}</span><span class="mkn">${mkCnt(M.f)}</span>`;
   $(M.bar).innerHTML=mkGrouped([["all"]].concat(MCAT),c=>`<button type="button" role="option" class="mkDDo${M.f===c[0]?" on":""}" data-f="${c[0]}" aria-selected="${M.f===c[0]}">${mkLbl(c[0])}<span class="mkn">${mkCnt(c[0])}</span></button>`,"mkDDg");
   $(M.sort).innerHTML=MSORT.map(o=>`<option value="${o[0]}"${M.o===o[0]?" selected":""}>${o[1]}</option>`).join("");
   let mo="";const byDate=M.o==="new"||M.o==="old";
-  $(M.list).innerHTML=v.map(([b,i])=>{const open=M.open.has(b.id);let h="";if(byDate&&b.t){const m=new Date(b.t).toLocaleDateString(undefined,{month:"long",year:"numeric"});if(m!==mo){mo=m;h='<div class="qhmo">'+esc(m)+'</div>'}}return h+`<div class="qhc by mk${open?" open":""}" style="--rc:${mkRC(b)}" data-i="${i}"><div class="qhb">${mkTop(k,b)}</div><div class="phs">${mkNum(k,b)}</div><span class="qact"><button type="button" class="x" data-act="edit" aria-label="Edit ${M.noun}" title="Edit"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="x" data-act="del" data-hdel aria-label="Delete ${M.noun}">\u2715</button></span><div class="mkb"><input maxlength="300" class="bt" data-f="t" placeholder="Title" value="${esc(b.title)}">${b.cat==="epic"?`<div class="mknb"><button type="button" data-act="nb" data-c="n" class="${b.nb==="n"?"on":""}">Numbered</button><button type="button" data-act="nb" data-c="l" class="${b.nb==="l"?"on":""}">Numberless</button>${b.nb==="n"?`<input class="mknum" data-f="num" type="text" inputmode="numeric" maxlength="9" placeholder="Epic #" value="${esc(b.num)}">`:""}</div>`:""}<div class="mkcats" role="group" aria-label="Category">${mkGrouped(MCAT,c=>{const t=MTIER.includes(c[0]);return `<button type="button" data-act="${t?"tier":"cat"}" data-c="${c[0]}" class="${(t?b.tier:b.cat)===c[0]?"on":""}">${mkPl(c[0])}</button>`},"mkcg")}</div>${b.fields.map((f,j)=>`<div class="fld"><input maxlength="300" class="fk" data-f="k" data-j="${j}" placeholder="Label" value="${esc(f.k)}"><input maxlength="300" class="fv" data-f="v" data-j="${j}" placeholder="Enter value" value="${esc(f.v)}"></div>`).join("")}<div class="steps"><button type="button" data-act="add">+ field</button><button type="button" data-act="rem">\u2212 field</button></div><div class="mkact"><button type="button" class="mksave" data-act="save">Save</button><button type="button" class="small mkdel" data-act="del" aria-label="Delete ${M.noun}">Delete ${M.noun}</button></div></div></div>`}).join("")||'<div class="empty">'+(arr.length?"Nothing matches your search or filter.":"No "+M.nounP+" yet.")+'</div>';
+  $(M.list).innerHTML=v.map(([b,i])=>{const open=M.open.has(b.id);let h="";if(byDate&&b.t){const m=new Date(b.t).toLocaleDateString(undefined,{month:"long",year:"numeric"});if(m!==mo){mo=m;h='<div class="qhmo">'+esc(m)+'</div>'}}return h+`<div class="qhc by mk${open?" open":""}" style="--rc:${mkRC(b)}" data-i="${i}"><div class="qhb">${mkTop(k,b)}</div><div class="phs">${mkNum(k,b)}</div><span class="qact"><button type="button" class="x" data-act="edit" aria-label="Edit ${M.noun}" title="Edit"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="x" data-act="del" data-hdel aria-label="Delete ${M.noun}">\u2715</button></span><div class="mkb"><input maxlength="300" class="bt" data-f="t" placeholder="Name" value="${esc(b.title)}"><input maxlength="300" class="bt" data-f="artist" placeholder="Artist" aria-label="Artist" value="${esc(b.artist)}">${b.cat==="epic"?`<div class="mknb"><button type="button" data-act="nb" data-c="n" class="${b.nb==="n"?"on":""}">Numbered</button><button type="button" data-act="nb" data-c="l" class="${b.nb==="l"?"on":""}">Numberless</button>${b.nb==="n"?`<input class="mknum" data-f="num" type="text" inputmode="numeric" maxlength="9" placeholder="Epic #" value="${esc(b.num)}">`:""}</div>`:""}<div class="mkcats" role="group" aria-label="Category">${mkGrouped(MCAT,c=>{const t=MTIER.includes(c[0]);return `<button type="button" data-act="${t?"tier":isEd(c[0])?"ed":"cat"}" data-c="${c[0]}" class="${(t?b.tier:isEd(c[0])?b.ed:b.cat)===c[0]?"on":""}">${mkPl(c[0])}</button>`},"mkcg")}</div>${b.fields.map((f,j)=>`<div class="fld"><input maxlength="300" class="fk" data-f="k" data-j="${j}" placeholder="Label" value="${esc(f.k)}"><input maxlength="300" class="fv" data-f="v" data-j="${j}" placeholder="Enter value" value="${esc(f.v)}"></div>`).join("")}<div class="steps"><button type="button" data-act="add">+ field</button><button type="button" data-act="rem">\u2212 field</button></div><div class="mkact"><button type="button" class="mksave" data-act="save">Save</button><button type="button" class="small mkdel" data-act="del" aria-label="Delete ${M.noun}">Delete ${M.noun}</button></div></div></div>`}).join("")||'<div class="empty">'+(arr.length?"Nothing matches your search or filter.":"No "+M.nounP+" yet.")+'</div>';
   $(M.tog).textContent=v.length&&v.every(([b])=>M.open.has(b.id))?"Collapse all":"Expand all";
   $(M.tog).hidden=!v.length;
   renderBuySum();
@@ -12443,7 +12598,7 @@ Object.keys(MK).forEach(k=>{
   $(M.list).addEventListener("input",e2=>{
     const inp=e2.target.closest("input");if(!inp)return;
     const card=inp.closest(".by"),b=buys[M.key][+card.dataset.i],f=inp.dataset.f;
-    if(f==="t")b.title=inp.value.slice(0,300);else if(f==="num"){inp.value=b.num=inp.value.replace(/\D/g,"").slice(0,9)}else{const fl=b.fields[+inp.dataset.j];fl[f]=inp.value.slice(0,300)}
+    if(f==="t")b.title=inp.value.slice(0,300);else if(f==="artist")b.artist=inp.value.slice(0,300);else if(f==="num"){inp.value=b.num=inp.value.replace(/\D/g,"").slice(0,9)}else{const fl=b.fields[+inp.dataset.j];fl[f]=inp.value.slice(0,300)}
     card.querySelector(".qhb").innerHTML=mkTop(k,b);card.querySelector(".phs").innerHTML=mkNum(k,b);
     schedBuy();renderBuySum();
   });
@@ -12453,7 +12608,7 @@ Object.keys(MK).forEach(k=>{
     const arr=buys[M.key],b=arr[+btn.closest(".by").dataset.i],a=btn.dataset.act;
     if(a==="edit"){toggleRow(btn.closest(".by"));return}
     if(a==="save"){clearTimeout(buyT);dirty.delete("buy");saveBuys();M.open.delete(b.id);renderMk(k);return}
-    if(a==="cat"){b.cat=btn.dataset.c;saveBuys();renderMk(k)}
+    if(a==="cat"||a==="ed"){const key=a,v=btn.dataset.c;b[key]=b[key]===v?"":v;if(!b.cat&&!b.ed)b.cat="other";if(b.cat!=="epic"){b.nb="";b.num=""}saveBuys();renderMk(k)}
     else if(a==="nb"){b.nb=b.nb===btn.dataset.c?"":btn.dataset.c;if(b.nb!=="n")b.num="";saveBuys();renderMk(k)}
     else if(a==="tier"){b.tier=b.tier===btn.dataset.c?"":btn.dataset.c;saveBuys();renderMk(k)}
     else if(a==="add"){b.fields.push({k:"",v:""});saveBuys();renderMk(k)}
@@ -12485,27 +12640,28 @@ Object.keys(MK).forEach(k=>{
 });
 
 /* ---------- market: add form (one form for Purchases and Sold) ---------- */
-let mkfK="buy",mkfCat="",mkfTier="",mkfNb="";
+let mkfK="buy",mkfEd="",mkfCat="",mkfTier="",mkfNb="";
 const mkfDate=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 function mkfCats(){
-  $("mkfCats").innerHTML=mkGrouped(MCAT,c=>{const t=MTIER.includes(c[0]);return `<button type="button" data-fc="${t?"tier":"cat"}" data-c="${c[0]}" class="${(t?mkfTier:mkfCat)===c[0]?"on":""}">${mkPl(c[0])}</button>`},"mkcg");
+  $("mkfCats").innerHTML=mkGrouped(MCAT,c=>{const t=MTIER.includes(c[0]);return `<button type="button" data-fc="${t?"tier":isEd(c[0])?"ed":"cat"}" data-c="${c[0]}" class="${(t?mkfTier:isEd(c[0])?mkfEd:mkfCat)===c[0]?"on":""}">${mkPl(c[0])}</button>`},"mkcg");
   const ep=mkfCat==="epic";$("mkfEp").hidden=!ep;
   [...$("mkfEp").querySelectorAll("button")].forEach(b=>b.classList.toggle("on",b.dataset.n===mkfNb));
   $("mkfNum").hidden=!(ep&&mkfNb==="n");
 }
 function mkfOpen(k){
-  mkfK=k;const M=MK[k];mkfCat="";mkfTier="";mkfNb="";
-  if(M.f!=="all"){if(MTIER.includes(M.f))mkfTier=M.f;else mkfCat=M.f}
+  mkfK=k;const M=MK[k];mkfCat="";mkfEd="";mkfTier="";mkfNb="";
+  if(M.f!=="all"){if(MTIER.includes(M.f))mkfTier=M.f;else if(isEd(M.f))mkfEd=M.f;else mkfCat=M.f}
   $("mkfTitle").textContent=k==="sold"?"Add sold item":"Add purchase";
   $("mkfSub").textContent=k==="sold"?"Record what you sold and what it sold for.":"Record what you bought and what it cost.";
   $("mkfWL").textContent=k==="sold"?"Buyer":"Seller";$("mkfAL").textContent=k==="sold"?"Sold for":"Cost";
-  $("mkfT").value="";$("mkfW").value="";$("mkfA").value="";$("mkfNum").value="";$("mkfD").value=mkfDate(Date.now());
+  $("mkfT").value="";$("mkfAr").value="";$("mkfW").value="";$("mkfA").value="";$("mkfNum").value="";$("mkfD").value=mkfDate(Date.now());
   mkfCats();$("mkForm").hidden=false;$("mkForm").scrollIntoView({block:"nearest",behavior:"smooth"});$("mkfT").focus();
 }
 function mkfClose(){const f=$("mkForm");if(f)f.hidden=true}
 $("mkfCats").addEventListener("click",e2=>{
   const b=e2.target.closest("button[data-fc]");if(!b)return;
   if(b.dataset.fc==="tier")mkfTier=mkfTier===b.dataset.c?"":b.dataset.c;
+  else if(b.dataset.fc==="ed")mkfEd=mkfEd===b.dataset.c?"":b.dataset.c;
   else{mkfCat=mkfCat===b.dataset.c?"":b.dataset.c;if(mkfCat!=="epic")mkfNb=""}
   mkfCats();
 });
@@ -12516,8 +12672,8 @@ $("mkfSave").onclick=()=>{
   const k=mkfK,M=MK[k],title=$("mkfT").value.trim().slice(0,300);
   if(!title){$("mkfT").focus();return}
   const fl=M.def();fl[0].v=$("mkfW").value.trim().slice(0,300);fl[1].v=$("mkfA").value.trim().slice(0,300);
-  const g=mcatGuess(title),cat=mkfCat||g,d=$("mkfD").value,t=d?new Date(d+"T12:00:00").getTime():Date.now();
-  const it={id:String(Date.now()),title:title,t:isNaN(t)?Date.now():t,cat:cat,tier:mkfTier||mtierGuess(title),nb:cat==="epic"?mkfNb:"",num:cat==="epic"&&mkfNb==="n"?$("mkfNum").value.replace(/\D/g,"").slice(0,9):"",fields:fl};
+  const ed=mkfEd||medGuess(title),cat=mkfCat||mtypeGuess(title)||(ed?"":"other"),d=$("mkfD").value,t=d?new Date(d+"T12:00:00").getTime():Date.now();
+  const it={id:String(Date.now()),title:title,artist:$("mkfAr").value.trim().slice(0,300),t:isNaN(t)?Date.now():t,cat:cat,ed:ed,tier:mkfTier||mtierGuess(title),nb:cat==="epic"?mkfNb:"",num:cat==="epic"&&mkfNb==="n"?$("mkfNum").value.replace(/\D/g,"").slice(0,9):"",fields:fl};
   buys[M.key].unshift(it);
   M.q="";$(M.search).value="";if(M.f!=="all"&&!mkMatch(it,M.f))M.f="all";
   saveBuys();renderMk(k);mkfClose();
@@ -12853,6 +13009,7 @@ $("ovGrid").addEventListener("keydown",e=>{
    Newest first. To record a new version, add an entry at the top: [version, "YYYY-MM-DD", [changes...]].
    The first entry is shown as the current version in Profile. Releases up to 0.1.14 were 0.1.X; from 0.2 on, add each new version at the top. */
 const VERSIONS=[
+["0.9.4","2026-12-26",["Added a Calendar to the Event Tracker.","Market quality-of-life updates.","Small UI updates for Shiny Tracker, Market, Epic Tracker, Gempic Tracker, Quest Tracker and Artist Overview."]],
 ["0.9.3","2026-12-17",["Added colored themes.","Backend overhaul to Artist Overview, making it more consistent.","Minor UI updates."]],
 ["0.9.2","2026-12-11",["Minor UI updates.","Updated the Misc tab: the Wiki and Epic Maker have moved there.","Performance quality-of-life improvements.","Minor bug fixes."]],
 ["0.9.1","2026-12-08",["Moved World Tour to Older events.","Added the Christmas event tab with separate trackers for Ornament rewards, Gift rewards, Christmas Wheel rewards and the Christmas shop.","Logging a wheel result now automatically adds a spin to the Christmas Wheel count in the shop tracker (undo removes it again).","Added the 30 Christmas Bash epics to the Collectables list, plus a condensed Info tab."]],
@@ -13951,5 +14108,24 @@ input.numpop{animation:numpop .5s ease}
 
   paint();replay();
 })();
+</script>
+<script>
+/* shrink big numbers so they stay on one line; boxes in a group share one size */
+(function(){["epTop","mkSum","outputs"].forEach(function(id){
+  var c=document.getElementById(id);if(!c)return;
+  function fit(){
+    var v=[].slice.call(c.querySelectorAll(".scv"));
+    v.forEach(function(e){e.style.fontSize=""});
+    if(!v.length||!c.offsetWidth)return;
+    var size=Math.min.apply(null,v.map(function(e){
+      var f=parseFloat(getComputedStyle(e).fontSize);
+      while(f>12&&e.scrollWidth>e.clientWidth){f-=1;e.style.fontSize=f+"px"}
+      return f}));
+    v.forEach(function(e){e.style.fontSize=size+"px"});
+  }
+  new MutationObserver(fit).observe(c,{childList:true,subtree:true,characterData:true});
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(c);
+  fit();
+})})();
 </script>
 </body></html>
