@@ -6981,7 +6981,7 @@ async function evLog(type,tab,data){
 }
 function evPV(n){if(n&&n!==evLastTab){evLastTab=n;evLog("page_view",n)}}
 function evErr(kind,msg){if(evErrN++<5)evLog("client_error",evLastTab||"",{kind:kind,msg:String(msg||"").slice(0,200)})}
-window.addEventListener("error",function(e){evErr("js",((e&&e.message)||"error")+" @"+(e&&e.lineno)+":"+(e&&e.colno)+" "+String((e&&e.error&&e.error.stack)||"").split("\n").slice(0,3).join(" | "))});
+window.addEventListener("error",function(e){if(/^ResizeObserver loop/.test((e&&e.message)||""))return;evErr("js",((e&&e.message)||"error")+" @"+(e&&e.lineno)+":"+(e&&e.colno)+" "+String((e&&e.error&&e.error.stack)||"").split("\n").slice(0,3).join(" | "))});
 window.addEventListener("unhandledrejection",function(e){evErr("promise",(e&&e.reason&&e.reason.message)||e&&e.reason||"rejection")});
 const SD_MAX_BYTES=10*1024*1024,SD_MAX_SECS=30,SD_COOLDOWN=5000,SD_DAY_MAX=30,SD_GUEST_DAY=15;
 let soundMode="ryan";
@@ -7514,9 +7514,9 @@ document.addEventListener("visibilitychange",sdAccWake);window.addEventListener(
     const ac=new AbortController(),to=setTimeout(function(){ac.abort()},45000);
     let tok="";
     try{const g=await sb.auth.getSession();tok=(g&&g.data&&g.data.session&&g.data.session.access_token)||""}catch(e){}
-    let r;
+    let r;const t0=Date.now();
     try{r=await fetch(SOUND_API_URL.replace(/\/+$/,"")+"/match",{method:"POST",body:fd,signal:ac.signal,headers:tok?{Authorization:"Bearer "+tok}:{}})}
-    catch(e){clearTimeout(to);try{evLog("client_error","sound",{kind:e.name==="AbortError"?"match_timeout":"match_network",msg:String(e&&e.message||e)})}catch(x){}setMsg("sdMsg",e.name==="AbortError"?"The server took too long. Please try again.":"Can't reach the matching server right now. Please try again later.","bad");return}
+    catch(e){clearTimeout(to);try{evLog("client_error","sound",{kind:e.name==="AbortError"?"match_timeout":"match_network",msg:String(e&&e.message||e).slice(0,120)+" | after "+(Date.now()-t0)+"ms, online="+navigator.onLine+", "+document.visibilityState})}catch(x){}setMsg("sdMsg",e.name==="AbortError"?"The server took too long. Please try again.":"Can't reach the matching server right now. Please try again later.","bad");return}
     clearTimeout(to);
     if(r.status===401){setMsg("sdMsg","Please sign in again to use Song Guesser.","bad");return}
     if(r.status===403){
@@ -14126,7 +14126,8 @@ input.numpop{animation:numpop .5s ease}
     v.forEach(function(e){e.style.fontSize=size+"px"});
   }
   new MutationObserver(fit).observe(c,{childList:true,subtree:true,characterData:true});
-  if(window.ResizeObserver)new ResizeObserver(fit).observe(c);
+  var raf=0;
+  if(window.ResizeObserver)new ResizeObserver(function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(fit)}).observe(c);
   fit();
 })})();
 </script>
