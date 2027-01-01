@@ -6633,13 +6633,31 @@ function agNear(){
 }
 const agNearNote=(a,r)=>{const d=a.popularity-r,n=Math.abs(d);return n+(n===1?" spot ":" spots ")+(d>0?"lower":"higher")+" than #"+r};
 const agRow=(a,hi,note)=>`<div class="agm${hi?" hi":""}" data-n="${esc(a.name)}" role="button" tabindex="0" title="Add as a guess"><div class="agmt"><b>${esc(a.name)} <span class="agy">(${a.debut})</span></b><span>${[a.genre,a.members,a.country,a.gender,"Popularity "+a.popularity].concat(note?[note]:[]).map(esc).join(" \u2022 ")}</span></div><span class="agplus" aria-hidden="true">+</span></div>`;
+/* Hints are facts about the answer, so they fill in the matching result on every guess. Filled results are tagged h:1 so they follow
+   later hint edits or removals; anything you tapped yourself is left alone */
+function agHintState(f,x,v){
+  if(x===v)return{r:"ok",d:0,h:1};
+  if(ANUM[f]){const W=f==="debut"?AG.cfg.d:AG.cfg.p,sg=f==="debut"?1:-1;return{r:Math.abs(x-v)<=W?"close":"no",d:(v-x)*sg>0?1:-1,h:1}}
+  if(f==="country")return{r:ACONT[x]===ACONT[v]?"close":"no",d:0,h:1};
+  return{r:"no",d:0,h:1};
+}
+function agFill(g){
+  const a=AGD.find(x=>x.name===g.n);if(!a)return;
+  g.s=g.s||{};
+  AF.forEach(f=>{const k=f[0],st=g.s[k],h=AG.hints.find(x=>x.f===k);
+    if(st&&!st.h&&(st.r||st.d))return;
+    if(h&&h.v!==""&&h.v!=null)g.s[k]=agHintState(k,a[k],h.v);else if(st&&st.h)delete g.s[k];
+  });
+}
+const agHintSync=()=>{AG.guesses.forEach(agFill);agSave();agGuessHtml()};
 /* a trait already confirmed correct on another guess (same value) is pre-marked correct on a new guess */
 function agAutoOk(g){
   const a=AGD.find(x=>x.name===g.n);if(!a)return;
   g.s=g.s||{};
   AF.forEach(f=>{const k=f[0];
-    if(AG.guesses.some(o=>{if(o===g||!o.s||!o.s[k]||o.s[k].r!=="ok")return false;const oa=AGD.find(x=>x.name===o.n);return oa&&oa[k]===a[k]}))g.s[k]={r:"ok",d:0};
+    if(AG.guesses.some(o=>{if(o===g||!o.s||!o.s[k]||o.s[k].r!=="ok"||o.s[k].h)return false;const oa=AGD.find(x=>x.name===o.n);return oa&&oa[k]===a[k]}))g.s[k]={r:"ok",d:0};
   });
+  agFill(g);
 }
 /* preferred first guess (signed-in only): saved with the account in pass_state id 12 (and on this device as a fallback) */
 let agPref=LS("tracker.agPref")||"",agPrefDB=true;
@@ -6797,7 +6815,7 @@ function agHintAd(){
   if(!wLoaded.has(9)){agAdPend++;return}
   adBump(AD_PER_ENTRY);saveDailyGems();try{dailyGemsRender()}catch(e){}
 }
-$("agAddHint").onclick=()=>{const f=agFree()[0];if(!f)return;AG.hints.push({f:f,v:AF.find(x=>x[0]===f)[2]==="n"?"":AVALS[f][0]});agSave();agHintsHtml();agResults();agHintAd();const r=$("agHints").lastElementChild,i=r&&r.querySelector("input,select[data-k=v]");if(i)i.focus()};
+$("agAddHint").onclick=()=>{const f=agFree()[0];if(!f)return;AG.hints.push({f:f,v:AF.find(x=>x[0]===f)[2]==="n"?"":AVALS[f][0]});agHintSync();agHintsHtml();agResults();agHintAd();const r=$("agHints").lastElementChild,i=r&&r.querySelector("input,select[data-k=v]");if(i)i.focus()};
 $("agClear").onclick=()=>{if(!AG.hints.length&&!AG.guesses.length)return;ask("Reset all hints and guesses?",()=>{AG.hints=[];AG.guesses=[];agShow=60;agSave();agRender()})};
 function agPick(name){
   if(!AG.guesses.some(g=>g.n===name)){
@@ -6860,15 +6878,15 @@ if(window.visualViewport){visualViewport.addEventListener("resize",agDDpos);visu
   $(id).addEventListener("click",e=>{const c=e.target.closest(".agm");if(c)agPick(c.dataset.n)});
   $(id).addEventListener("keydown",e=>{const c=e.target.closest(".agm");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();agPick(c.dataset.n)}});
 });
-$("agHints").addEventListener("input",e=>{const el=e.target.closest("input[data-k]");if(!el)return;AG.hints[+el.closest(".mkrow").dataset.i].v=el.value===""?"":Number(el.value);agSave();agShow=60;agResults()});
+$("agHints").addEventListener("input",e=>{const el=e.target.closest("input[data-k]");if(!el)return;AG.hints[+el.closest(".mkrow").dataset.i].v=el.value===""?"":Number(el.value);agHintSync();agShow=60;agResults()});
 $("agHints").addEventListener("change",e=>{
   const el=e.target.closest("select[data-k]");if(!el)return;
   const h=AG.hints[+el.closest(".mkrow").dataset.i];
   if(el.dataset.k==="f"){h.f=el.value;h.v=AF.find(x=>x[0]===h.f)[2]==="n"?"":AVALS[h.f][0]}
   else h.v=el.value;
-  agSave();agShow=60;agHintsHtml();agResults();
+  agHintSync();agShow=60;agHintsHtml();agResults();
 });
-$("agHints").addEventListener("click",e=>{const b=e.target.closest('button[data-act="del"]');if(!b)return;AG.hints.splice(+b.closest(".mkrow").dataset.i,1);agSave();agShow=60;agHintsHtml();agResults()});
+$("agHints").addEventListener("click",e=>{const b=e.target.closest('button[data-act="del"]');if(!b)return;AG.hints.splice(+b.closest(".mkrow").dataset.i,1);agHintSync();agShow=60;agHintsHtml();agResults()});
 $("agGuesses").addEventListener("change",e=>{
   const inp=e.target.closest('input[data-act="name"]');if(!inp)return;
   const i=+inp.closest(".agg").dataset.i,g=AG.guesses[i],v=inp.value.trim().toLowerCase();
@@ -6890,6 +6908,7 @@ $("agGuesses").addEventListener("click",e=>{
   else if(b.dataset.act==="col")g.c=!g.c;
   else if(b.dataset.f){
     const f=b.dataset.f,k=b.dataset.b,st=g.s[f]||(g.s[f]={r:"",d:0});
+    delete st.h;
     if(k==="up"||k==="down"){const d=k==="up"?1:-1;st.d=st.d===d?0:d;if(st.d&&st.r==="ok")st.r=""}
     else{st.r=st.r===k?"":k;if(st.r==="ok")st.d=0}
   }else return;
